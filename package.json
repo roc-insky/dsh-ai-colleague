@@ -1,0 +1,84 @@
+{
+  "name": "@suifei/dsh-ai-team",
+  "version": "0.4.216",
+  "type": "module",
+  "description": "文渊阁 (Wenyuan Pavilion) — AI Team mode for DeepSeek Harness Desktop, Web and DSH Go: concurrent projects, owned tasks, threads, inbox and an append-only team ledger",
+  "license": "MIT",
+  "author": "suifei",
+  "homepage": "https://suifei.github.io/dsh-ai-team/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/suifei/dsh-ai-team.git"
+  },
+  "bugs": {
+    "url": "https://github.com/suifei/dsh-ai-team/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-go",
+    "ai-team",
+    "multi-agent",
+    "agent-team",
+    "task-ledger",
+    "wenyuan"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./lib/*": "./lib/*",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.19.0",
+    "yaml": "~2.9.1",
+    "yauzl": "3.4.0"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "media/contributors/*.svg",
+    "media/feedback/*.jpg",
+    "locale/*.json",
+    "lib/**/*.js",
+    "lib/vendor/skillopt/scripts/*.py",
+    "lib/vendor/skillopt/skillopt_sleep/**/*.py",
+    "lib/vendor/skillopt/skillopt_sleep/**/*.mjs",
+    "lib/vendor/skillopt/requirements.txt",
+    "lib/vendor/skillopt/LICENSE",
+    "skills/**/*",
+    "talents/**/*",
+    "teams/**/*",
+    "README.md",
+    "GUIDE.md",
+    "DSH-GO.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  },
+  "engines": {
+    "node": ">=22.19",
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  }
+}
