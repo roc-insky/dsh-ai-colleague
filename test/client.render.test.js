@@ -1411,7 +1411,7 @@ test('workspace keeps one full member roster, team tabs and a project return pat
 	assert.equal(current('at-prow').props['aria-selected'],true);
 });
 
-test('workbench drops the legacy title and website link in both locales but keeps AI Team labels',async()=>{
+test('workbench uses AI Colleagues for the sidebar and region while keeping AI Team loading text',async()=>{
 	const legacyWebsite='https://suifei.github.io/dsh-ai-team/index.html';
 	const locales=[
 		{lang:'zh',title:'AI Colleagues',website:'官网与手册',community:'社区与反馈',qq:'问题反馈 QQ 群'},
@@ -1432,9 +1432,9 @@ test('workbench drops the legacy title and website link in both locales but keep
 		assert.equal(find(current('at-left'),'at-brand'),undefined,`${lang}: 宽屏左侧栏顶部无品牌图标行`);
 		assert.equal(find(current('at-top'),'at-brand'),undefined,`${lang}: 窄屏顶栏无品牌图标行`);
 		assert.equal(byType(current('at-left'),'a').filter(node=>String(node.props?.href??'').includes('github.com/suifei/dsh-ai-team')).length,0,`${lang}: 左侧栏无 GitHub 仓库链接`);
-		assert.equal(current('at-root').props['aria-label'],'AI Team',`${lang}: 工作台无障碍名称可读`);
+		assert.equal(current('at-root').props['aria-label'],'AI Colleagues',`${lang}: 工作台无障碍名称可读`);
 		assert.equal(sidebar?.name,'sidebar.panellist');
-		assert.equal(sidebar.label(),'AI Team',`${lang}: DSH 侧栏入口名称可读`);
+		assert.equal(sidebar.label(),'AI Colleagues',`${lang}: DSH 侧栏入口名称可读`);
 		assert.deepEqual(byClass(render(),'at-navrow').map(row=>row.props['data-nav']),['inbox','team'],`${lang}: 导航只剩收件箱与团队`);
 		assert.equal(byClass(render(),'at-navrow').filter(row=>row.type==='a').length,0,`${lang}: 导航不再含外链`);
 		const initialRoot=find(initial,'at-root');
