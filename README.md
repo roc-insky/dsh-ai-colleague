@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./icon.svg" width="88" height="88" alt="AI Colleagues" />
+  <img src="https://github.com/roc-insky/dsh-ai-colleague/blob/main/icon.svg" width="88" height="88" alt="AI Colleagues" />
 </p>
 
 <h1 align="center">AI Colleagues</h1>
@@ -16,16 +16,6 @@
   <a href="https://github.com/suifei/dsh-ai-team/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/suifei/dsh-ai-team?style=social"></a>
 </p>
 
-<p align="center">
-  <a href="https://suifei.github.io/dsh-ai-team/"><strong>AI Colleagues官网</strong></a>　·　
-  <a href="https://suifei.github.io/dsh-ai-team/start.html">使用手册</a>　·　
-  <a href="https://suifei.github.io/dsh-ai-team/gallery.html#1">界面导览</a>　·　
-  <a href="https://suifei.github.io/dsh-ai-team/changes.html">更新记录</a>
-</p>
-
-<p align="center">
-  <strong>问题反馈 QQ 群：515567968</strong>　·　<a href="#问题反馈与交流">扫码加入</a>
-</p>
 
 把一句话交给团队，在同一张任务卡里看谁在做、交了什么、凭什么通过。主理人拆任务，执行人提交实物，验收人按约定复核。支持 **DSH 桌面版、浏览器版，以及经 DSH Remote 连接的 DSH Go 手机端**。
 
