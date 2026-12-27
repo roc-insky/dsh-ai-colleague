@@ -523,7 +523,7 @@ export function apply(ctx, config = {}) {
 			try {
 				const existing = await registry.resolveByPath?.(path);
 				if (existing !== undefined && existing !== null) return existing;
-				const created = await registry.create?.(path, projectRuntime.service.state.projects[projectRuntime.id]?.name ?? '文渊阁');
+				const created = await registry.create?.(path, projectRuntime.service.state.projects[projectRuntime.id]?.name ?? 'AI Colleagues');
 				return created ?? null;
 			} catch (error) {
 				diag.append({ ev: 'workspace.fail', projectId: projectRuntime.id, path, message: error?.message ?? String(error) });
@@ -534,7 +534,7 @@ export function apply(ctx, config = {}) {
 		// 会话标题带项目前缀：多项目同名成员在 DSH 侧栏无法区分（用户实证）。
 		const memberSessionTitle = (member, projectName) => `${projectName ? '【' + projectName + '】' : ''}${member?.name ?? 'Agent'}（${member?.role ?? 'Agent'}）`.trim().slice(0, 120);
 		const projectNameOf = (projectRuntime) => projectRuntime?.service?.state?.projects?.[projectRuntime?.id]?.name ?? '';
-		const pmoSessionTitle = (projectName) => `${projectName ? '【' + projectName + '】' : ''}文渊阁·PMO`.slice(0, 120);
+		const pmoSessionTitle = (projectName) => `${projectName ? '【' + projectName + '】' : ''}AI Colleagues·PMO`.slice(0, 120);
 		/** 给一个在线会话改标题（幂等）；不在线时跳过，下次再试。 */
 		const titleSession = (sessionId, title, projectId = null) => {
 			const sessions = serviceOf(ctx, 'sessions');
@@ -954,7 +954,7 @@ export function apply(ctx, config = {}) {
 		} catch (error) {
 			diag.append({ ev: 'team.discipline.fail', message: error?.message ?? String(error) });
 		}
-		// 宿主会话的模型不自己跑：Human 与成员发进来的话转进文渊阁主对话，成员收工汇报原文
+		// 宿主会话的模型不自己跑：Human 与成员发进来的话转进AI Colleagues主对话，成员收工汇报原文
 		// 不经模型直接呈现（il2c 11-17：它被通知叫醒后成了第二个 PMO；11-19：只剩一排「已完成，用时1秒」）。
 		const hostSessionGate = registerHostSessionGate({
 			on: typeof ctx.on === 'function' ? (name, listener) => ctx.on(name, listener) : undefined,
@@ -3335,7 +3335,7 @@ export function apply(ctx, config = {}) {
 		const sessionProjectAccess = {
 			async runtimes() {
 				await ready;
-				if (disposed || booted === null) fail(ERRORS.INVALID_STATE, '文渊阁账本尚未就绪。');
+				if (disposed || booted === null) fail(ERRORS.INVALID_STATE, 'AI Colleagues账本尚未就绪。');
 				return booted.runtimes.values();
 			},
 			isAvailable: (runtime) => !disposed && projectRuntime(runtime.id) === runtime

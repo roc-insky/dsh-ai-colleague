@@ -263,7 +263,7 @@ test('host mounts the workbench routes on a real default-project ledger', async 
 			return response.json();
 		};
 		assert.deepEqual(await sessionProject(), { projectId: null });
-		assert.deepEqual(await sessionProject('【我的项目】文渊阁·PMO'), { projectId: null });
+		assert.deepEqual(await sessionProject('【我的项目】AI Colleagues·PMO'), { projectId: null });
 
 		// #166: a fresh project accepts main-chat messages before workspace setup.
 		// Let the first delivery attempt pass, then set the directory without re-posting.

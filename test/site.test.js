@@ -29,7 +29,7 @@ test('截图索引保留原有分享编号，图片目录仅收录审核过的 P
 	}
 });
 
-test('README 的文渊阁截图都能直接定位到对应场景', () => {
+test('README 的AI Colleagues截图都能直接定位到对应场景', () => {
 	const home = JSON.parse(read('package.json')).homepage;
 	assert.equal(home, 'https://suifei.github.io/dsh-ai-team/');
 	const lines = read('README.md').toString('utf8').split('\n').filter(line => line.includes('/site/screens/'));

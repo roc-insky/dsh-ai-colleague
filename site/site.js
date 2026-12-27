@@ -73,7 +73,7 @@
       img.src = source(current);
       img.alt = title + ' · ' + note;
       $('.viewer h1').textContent = title;
-      document.title = title + ' · 文渊阁界面导览';
+      document.title = title + ' · AI Colleagues界面导览';
       $('#note').textContent = note;
       const origin = image === 'conversation' || image.startsWith('mac-') ? 'DSH Web · 模拟 macOS 布局'
         : current <= 4 || current >= 22 ? 'DSH 实测 · 受控模型' : '界面演示 · 虚构数据';

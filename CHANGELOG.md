@@ -4,7 +4,7 @@
 
 ### 标题栏社区入口
 
-- **文渊阁品牌栏新增两个小图标**：金色星形在新标签打开 GitHub 仓库 `suifei/dsh-ai-team`，欢迎顺手点 Star；蓝色 QQ 图标打开只读弹层，显示问题反馈群号 **515567968**、入群说明与原二维码，可用关闭按钮或 Esc 收起。窄屏在顶部「目录」旁显示同一组入口。
+- **AI Colleagues品牌栏新增两个小图标**：金色星形在新标签打开 GitHub 仓库 `suifei/dsh-ai-team`，欢迎顺手点 Star；蓝色 QQ 图标打开只读弹层，显示问题反馈群号 **515567968**、入群说明与原二维码，可用关闭按钮或 Esc 收起。窄屏在顶部「目录」旁显示同一组入口。
 - 二维码由插件自身的认证 HTTP 路由 `/ai-team/api/community/qq-group.jpg` 提供，并随 npm 包分发，不依赖外网图床，也不新增第三方依赖。图标使用内联 SVG。
 - QQ 弹层打开、关闭不写项目或账本，不改变页面滚动位置；桌面并排、窄屏纵向排列，均保持在宿主容器内。仅完整 DSH Web / Desktop 工作台显示新入口，DSH Go Remote-only 仍只提供只读概览。升级无需迁移数据。
 
@@ -23,7 +23,7 @@
 - **DSH Go 经 DSH Remote 使用的正式能力改为 DSH 原生命令、技能、普通工具和只读工具卡**，不再采用原生桥接模式。旧的 `dshGo` 插槽清单、宿主 UI 适配代码与对应测试已移除；标准 DSH bundle、Web 客户端和完整 DSH Web / Desktop 工作台保持不变。
 - 新增 `/ai-team 概览`：无需模型即可只读查看当前项目的目标、运行/调度状态、任务计数、团队执行人数、收件箱、受阻任务和前 5 项未完成任务。它直接读取既有 `service.bootstrap()` 数据，不写账本，也不新增第二条写入路径。
 - 新增人类主会话可用的 `wenyuan_overview` 只读工具：原有成员专用 `team` 工具继续拒绝对非成员会话开放；新工具从同一份项目状态生成只读摘要，`output.presentationMeta` 携带 `dsh-go/view` 原生工具卡。卡片显示四项状态指标、团队/收件箱/受阻/调度概况和当前任务，随普通工具结果与对话记录经 DSH Remote Relay 到达 DSH Go，不依赖原生插槽或网页岛。
-- 新增 `wenyuan-overview` 技能：在用户询问文渊阁进展时引导模型调用概览并简洁摘要；写入仍引导使用原 `/ai-team` 命令或 Web 工作台。
+- 新增 `wenyuan-overview` 技能：在用户询问AI Colleagues进展时引导模型调用概览并简洁摘要；写入仍引导使用原 `/ai-team` 命令或 Web 工作台。
 - 工具卡只使用旧版 App 也支持的 v1 组件，限制在 8 KiB / 40 个节点以内；无效、超限或失败的读取退回普通工具行，不让模型工具调用失败。视图不包含工作区的绝对路径。
 - 修复 DSH `0.3.0-rc.5` 的工具诊断兼容：rc5 以 `tools.getAll()` 取代旧 `definitions()`；health 与权限诊断现兼容两者，正确回读 `team` 与 11 个 SkillOpt 工具。工具 schema 测试补充 rc5 必需的 `output.schema` 与 `output.render` 契约。
 - 移除过时的 DSH Go 原生工作台截图、图库条目、官网首页宣传、README/GUIDE 旧指引与验收记录；相关页面改为说明 Remote-only 命令、技能和只读工具卡。旧桥接模式不再提供安装、排障或继续开发入口。
@@ -31,7 +31,7 @@
 ### 升级说明
 
 - 数据、账本、任务规则与权限规则无需迁移；npm 仍为同一个 `@suifei/dsh-ai-team` 包，不另发 Remote 专用包。
-- 经 DSH Remote 连接主机时，在主机终端按正常方式安装或更新本包并重启主机 DSH，然后在 DSH Go 的普通会话中使用 `/ai-team 概览`或向模型询问文渊阁进展。DSH Remote 下依旧不能直接安装、卸载插件或显示原生插槽；完整图形工作台继续在 DSH Web / Desktop 使用。
+- 经 DSH Remote 连接主机时，在主机终端按正常方式安装或更新本包并重启主机 DSH，然后在 DSH Go 的普通会话中使用 `/ai-team 概览`或向模型询问AI Colleagues进展。DSH Remote 下依旧不能直接安装、卸载插件或显示原生插槽；完整图形工作台继续在 DSH Web / Desktop 使用。
 - DSH Go 的内置网页版切换取决于 Remote 服务的网页隧道能力；自建 `ds-harness-remote` 0.6.12 最小 Server 的 `TUNNEL_UNAVAILABLE` 边界仍如实记录，不承诺官方托管之外的网页隧道。
 ## 0.4.206 - 2026-12-23
 
@@ -44,19 +44,19 @@
 ## 0.4.205 - 2026-12-23
 
 - 主对话、成员会话、任务讨论和任务中心的最新回复、事件历史及回放统一使用宿主 Markdown 渲染，支持粗体、列表、表格和代码块。
-- 升级后重新打开文渊阁即可阅读按 Markdown 排版的历史消息。宿主缺少 Markdown 组件时仍可按原有换行阅读纯文本。
+- 升级后重新打开AI Colleagues即可阅读按 Markdown 排版的历史消息。宿主缺少 Markdown 组件时仍可按原有换行阅读纯文本。
 
 ## 0.4.204 - 2026-12-21
 
 - 修复主对话在宽窗口里两侧留白过多。消息区、团队动态和输入框随工作区尺寸变化，开工引导在宽窗口横向排列，在窄窗口逐项显示。感谢 SongheGitHub 报告布局问题（[#167](https://github.com/suifei/dsh-ai-team/issues/167)）。
 - 修复 DSH 侧栏展开时「我的项目」可能显示为「我的…」的问题。顶部优先显示项目名，工作目录先收缩，操作按钮在需要时换行。
-- 文渊阁左侧新增「官网与手册」。窄窗在「目录」里点击，官网会在浏览器中打开。
+- AI Colleagues左侧新增「官网与手册」。窄窗在「目录」里点击，官网会在浏览器中打开。
 - 在隔离的 DSH 0.3.0-rc.4 Web 中覆盖侧栏展开、收起、抽屉及全屏布局。README、官网和手册已更新虚构数据截图。macOS 和 Windows 的窗口布局在 Web 宿主内模拟。
 
 ## 0.4.203 - 2026-12-21
 
-- 进入或离开文渊阁时，插件保留 DSH 侧栏的当前状态。切换项目、查看收件箱或与成员对话时，随时可以手动展开或收起。
-- 修复 macOS 收起侧栏后，左上角的侧栏开关和新建会话按钮与文渊阁图标、名称重叠的问题。工作区根据 DSH 的标题栏高度和按钮位置自动避让，适配全屏和小窗口，侧栏展开后不增加额外留白。
+- 进入或离开AI Colleagues时，插件保留 DSH 侧栏的当前状态。切换项目、查看收件箱或与成员对话时，随时可以手动展开或收起。
+- 修复 macOS 收起侧栏后，左上角的侧栏开关和新建会话按钮与AI Colleagues图标、名称重叠的问题。工作区根据 DSH 的标题栏高度和按钮位置自动避让，适配全屏和小窗口，侧栏展开后不增加额外留白。
 - 更新 README、官网和使用手册。在 DSH Web 中模拟 macOS 布局，新增同一收件箱展开和收起侧栏的对照图，重拍保留 DSH 侧栏的成员对话和资料页。所有示例使用虚构数据。
 
 ## 0.4.202 - 2026-12-21
@@ -75,7 +75,7 @@
 - 并发面板显示占用、可用名额、排队成员和等待验收的任务。插件设置 `maxConcurrentAgents` 默认取 0 跟随宿主，也可为各项目设置统一上限。调低上限保留在途工作，名额释放后按队列补位。
 - 普通卡按资格和负载分给独立验收人，排除当前与曾经的执行者。指定 QA 的任务仍按原清单核验，积压时可手动增员，新增 QA 使用默认模型并按实际调用计费。不可逆操作由用户确认。升级前已交单的卡保留原验收规则。
 - 修复延迟回执清除新草稿或附件、跨项目快捷键读取旧收件箱、成员变更后验收未重新分配以及返工后沿用旧确认的问题。成员启动时原任务取消，也会保留仍需投递的消息。
-- 新增文渊阁产品首页、24 张脱敏截图和 12 篇使用手册，截图可直接分享并跳转到相应章节。
+- 新增AI Colleagues产品首页、24 张脱敏截图和 12 篇使用手册，截图可直接分享并跳转到相应章节。
 - 在隔离的 DSH 0.3.0-rc.4 中用受控模型逐卡提交、读取证据并验收。普通组 9 张卡最多 8 人同时验收，指定 QA 组增员后 2 人并行，两组分别完成 9 张。这些结果用于核对调度和验收流程，实际模型的表现取决于任务和配置。
 
 ## 0.4.200 - 2026-12-21
@@ -339,7 +339,7 @@
 
 ## 0.4.163 - 2026-12-04
 
-- `/ai-team 开工` 根据目标建议团队和一张可独立验收的首发样稿。项目、编制和首发任务在同一次确认中落地，任务走文渊阁现有派发与验收流程。项目登记失败后重试可沿用已落盘的原卡。感谢 @buger-gif 提供从一句目标到建队派活的场景（#121）。
+- `/ai-team 开工` 根据目标建议团队和一张可独立验收的首发样稿。项目、编制和首发任务在同一次确认中落地，任务走AI Colleagues现有派发与验收流程。项目登记失败后重试可沿用已落盘的原卡。感谢 @buger-gif 提供从一句目标到建队派活的场景（#121）。
 
 ## 0.4.162 - 2026-12-04
 
@@ -397,7 +397,7 @@
 ## 0.4.151 - 2026-12-02
 
 - 统一新建人才的技能导入入口。单个 Markdown、完整技能文件夹、ZIP 与 `.skill` 都从「导入技能」进入。
-- 文渊阁直接校验、安装并回读完整技能包，可安装到个人目录或成员实际工作区。项目导入以文渊阁工作目录为准。感谢 @godfay-g 提出技能包导入建议（#109）。
+- AI Colleagues直接校验、安装并回读完整技能包，可安装到个人目录或成员实际工作区。项目导入以AI Colleagues工作目录为准。感谢 @godfay-g 提出技能包导入建议（#109）。
 - 完整包在 DSH 扫描范围外暂存，准备就绪后一次发布。Windows 临时占用导致重命名失败时自动重试。
 
 ## 0.4.150 - 2026-12-02
@@ -407,7 +407,7 @@
 
 ## 0.4.149 - 2026-12-01
 
-- 文渊阁管理的 PMO 和成员会话在标题栏显示看板图标，点击直达该会话所属项目的看板。会话运行时图标有轻微脉冲，并遵循系统的减少动态效果设置。
+- AI Colleagues管理的 PMO 和成员会话在标题栏显示看板图标，点击直达该会话所属项目的看板。会话运行时图标有轻微脉冲，并遵循系统的减少动态效果设置。
 
 ## 0.4.148 - 2026-12-01
 
@@ -439,7 +439,7 @@
   - 真提升：训练集与留出集都 0→1，必须采纳为新最佳。
 - 断言里写明一个容易看错的地方：拒绝后引擎回滚再测，顶层 `candidate_score` 等于基线；候选的真实分（0 / 0.5）只在 `gate_trials` 里。
 - 变异实测：在临时副本里让闸门不看分数，三个场景的 `gate_action` 仍写 reject / accept_new_best，但 `accepted` 变成 true、试验里的候选被采纳。只看 `gate_action` 或只看最后结果都发现不了，这条回归能发现。
-- 文渊阁自己的成对评审（优化循环、异步任务、评审卡三处写 `results.tsv`）：以前评审输出解析不出、超时或缺票，与「三票都有效、评审认为没提升」都写 `revert`，看记录分不出是评审坏了还是改动没用。现在 status 列分三种：`keep`、`revert`（有效评分但没提升）、`inconclusive`（有效票不足，多半是评分解析失败）；note 在有无效票时附「unparsed 无效票数/总票数」，例如 `0-1 inconclusive · unparsed 2/3`；诊断事件 `skillopt.job.done` 带 `unparsed`。三处写记录共用 `judgeRecord` 一个函数。评审卡里解析不出的回帖以前直接跳过，现在按应投数量补成无效票计入。采纳判据不变：只有 `keep` 能放行。
+- AI Colleagues自己的成对评审（优化循环、异步任务、评审卡三处写 `results.tsv`）：以前评审输出解析不出、超时或缺票，与「三票都有效、评审认为没提升」都写 `revert`，看记录分不出是评审坏了还是改动没用。现在 status 列分三种：`keep`、`revert`（有效评分但没提升）、`inconclusive`（有效票不足，多半是评分解析失败）；note 在有无效票时附「unparsed 无效票数/总票数」，例如 `0-1 inconclusive · unparsed 2/3`；诊断事件 `skillopt.job.done` 带 `unparsed`。三处写记录共用 `judgeRecord` 一个函数。评审卡里解析不出的回帖以前直接跳过，现在按应投数量补成无效票计入。采纳判据不变：只有 `keep` 能放行。
 - 测试：全量 481。
 
 ## 0.4.143 - 2026-11-20
@@ -506,10 +506,10 @@
 
 **PMO 宿主会话里显示成员的收工汇报全文，带头像，不经模型**
 
-- 问题：il2c 的「【il2c】文渊阁·PMO」会话里只有一排「已完成，用时1秒」。成员收工时，宿主往这个会话发「子智能体已完成」通知，0.4.118 起插件在首步把这些回合拒掉（不让宿主模型自当第二个 PMO），通知连同成员写好的收工汇报一起丢了（11-17 以来 133 条）。
+- 问题：il2c 的「【il2c】AI Colleagues·PMO」会话里只有一排「已完成，用时1秒」。成员收工时，宿主往这个会话发「子智能体已完成」通知，0.4.118 起插件在首步把这些回合拒掉（不让宿主模型自当第二个 PMO），通知连同成员写好的收工汇报一起丢了（11-17 以来 133 条）。
 - 现在：新通知照常进入这一步，通知本身留在会话里；插件在官方 `llm/stream` 接缝上短路这一步的模型调用，回复就是收工汇报原文，全文不截取，markdown 表格原样渲染，不发模型请求。抬头是「头像 **成员名** 收工汇报（完成 / 失败 / 中止）」；同一回合有多条时用分隔线隔开；没留汇报的写「（未留下收工汇报）」。压缩摘要等辅助调用照常走模型。
-- 宿主重启后重放的同文通知（il2c：133 条里 31 条）对照会话里已有的通知去重，不再显示；一个回合里只有重放通知时照旧拒掉。Human 和成员发进宿主会话的话照旧转到文渊阁主对话，不进宿主模型的历史。
-- 头像：DSH 会话 markdown 只直接显示绝对 http(s) 图片，其它地址都当本地文件交给它自己的 `/api/file`。所以头像按「名字 + 参数 + 头像库版本」画成 SVG 存到 `~/.dsh/ai-team/avatars/`，markdown 引用这个文件的绝对路径；同参同图只写一次，宿主换端口、头像库换版本后旧消息里的图都还在。参数优先用成员自己设的，其次用来源人才的，最后用默认值，和文渊阁界面是同一张脸。头像库还没就绪时最多等 5 秒，取不到就只显示名字。
+- 宿主重启后重放的同文通知（il2c：133 条里 31 条）对照会话里已有的通知去重，不再显示；一个回合里只有重放通知时照旧拒掉。Human 和成员发进宿主会话的话照旧转到AI Colleagues主对话，不进宿主模型的历史。
+- 头像：DSH 会话 markdown 只直接显示绝对 http(s) 图片，其它地址都当本地文件交给它自己的 `/api/file`。所以头像按「名字 + 参数 + 头像库版本」画成 SVG 存到 `~/.dsh/ai-team/avatars/`，markdown 引用这个文件的绝对路径；同参同图只写一次，宿主换端口、头像库换版本后旧消息里的图都还在。参数优先用成员自己设的，其次用来源人才的，最后用默认值，和AI Colleagues界面是同一张脸。头像库还没就绪时最多等 5 秒，取不到就只显示名字。
 - 诊断日志：`host.turn.report`（呈现汇报：通知数、重放数）、`host.turn.blocked` 新增 `replays`、`host.report.member.fail`、`host.report.avatar.fail`。
 - 测试：`test/host-session-gate.test.js` 新增全文不截取且不调模型、重放去重、成员查询异步与失败、没留汇报、辅助调用不短路；`test/avatar.test.js` 新增 `avatarFile`。全量 443。实机：隔离宿主（桌面版运行时）里成员收工后，宿主回合以 `completed` 收口，回复流里没有 usage（没发模型请求），会话页表格正常渲染，头像图片经 `/api/file` 加载成功（`.ptc/rounds/r41-*`）。
 
@@ -713,7 +713,7 @@
 
 **被 @ 的成员可以在主对话直接回一条**
 
-- il2c 11-17 21:44 实机：Human 在「文渊阁·PMO」里「@tony老师 hi」，tony 老师被直接叫醒、也看到了图，
+- il2c 11-17 21:44 实机：Human 在「AI Colleagues·PMO」里「@tony老师 hi」，tony 老师被直接叫醒、也看到了图，
   可唤醒提示让他「用 team action=say 在主对话回复」，而 `say` 只许负责人用，被 `E_UNAUTHORIZED` 拒，只能请墨渊代发；
 - 规则改为：Human 每 @ 一次，被 @ 的成员可在主对话回一条（`unansweredMention`），回完发言权收回；
   其余时候仍只有负责人在主对话说话；team 工具说明与点名唤醒提示同步改写；
@@ -724,7 +724,7 @@
 
 **DSH 标准会话里的 @ 也能点名成员**
 
-- il2c 11-17 20:53 实机：在「【il2c】文渊阁·PMO」里用 DSH 输入框 @ 了 tony 老师，DSH 插入的是会话链接
+- il2c 11-17 20:53 实机：在「【il2c】AI Colleagues·PMO」里用 DSH 输入框 @ 了 tony 老师，DSH 插入的是会话链接
   `@[tony老师](dsh-session:…)`，0.4.121 只认「@名字」，账本没有 mentions，tony 老师没被直接叫醒（靠墨渊建卡转达）；
   主对话里还露出一长串链接编码；
 - `findMentions` 也认 DSH 会话链接：先按链接里的会话 id 对上成员，对不上再按链接里的名字；与普通 @ 混用按出现顺序；
@@ -734,16 +734,16 @@
 
 ## 0.4.121 - 2026-11-17
 
-**主对话支持图片、文件与 @成员；文渊阁对话框与 DSH 标准会话同一套**（#65）
+**主对话支持图片、文件与 @成员；AI Colleagues对话框与 DSH 标准会话同一套**（#65）
 
-- #65：文渊阁对话框不能贴图、拖文件，@ 也点不到具体成员；DSH 标准会话（「文渊阁·PMO」）输入框能贴图，
+- #65：AI Colleagues对话框不能贴图、拖文件，@ 也点不到具体成员；DSH 标准会话（「AI Colleagues·PMO」）输入框能贴图，
   但 0.4.119 转发时只取文字，图片和文件丢了；
 - 一份实现 `lib/domain/rich-message.js`：附件只收 DSH 附件存储的持久引用（与官方 ImageBlock / FileBlock 同形），
   @成员按花名册长名优先识别；
 - 账本：`stream.post` 可带 `attachments`，只有附件没有文字也能发；Human 消息记下 `mentions`；
 - 唤醒：Human 的话照常交给项目负责人，被 @ 的成员另行唤醒（`human_mention`）；两边都把图片/文件块带进成员会话；
 - DSH 标准会话：Human 在宿主会话里贴的图片、文件随文字一起转进主对话；
-- 文渊阁对话框：粘贴、拖入或点回形针添加图片/文件，选中即上传进 DSH 附件存储（`POST /ai-team/api/attachments`，
+- AI Colleagues对话框：粘贴、拖入或点回形针添加图片/文件，选中即上传进 DSH 附件存储（`POST /ai-team/api/attachments`，
   图片走宿主的格式与尺寸校验，文件原样保存）；输入 @ 弹出成员列表（方向键选择，Enter/Tab 插入）；
   主对话里显示缩略图（点开看原图）与可下载的文件条（`GET /ai-team/api/attachments/content`，只按账本里记下的引用读）；
 - 测试：`test/rich-message.test.js`、`test/client-composer-rich.test.js`，`test/host-session-gate.test.js` 补附件转发。
@@ -752,7 +752,7 @@
 
 **输入框随内容长高、可拖大；成员可一键复制**（#65 的前两项）
 
-- #65：文渊阁主对话与任务回复的输入框只显示一两行，长文看不全也拉不大；想要两个「玄策」一起写代码只能手工重填一遍；
+- #65：AI Colleagues主对话与任务回复的输入框只显示一两行，长文看不全也拉不大；想要两个「玄策」一起写代码只能手工重填一遍；
 - 输入框：随内容自动长高，封顶为窗口高度的 45%（至少 160px），超出才出滚动条；可拖动右下角调高，
   拖出来的高度记为下限，发送清空后仍保持（`fitTextarea` / `rememberTextareaDrag`，主对话与任务回复共用）；
 - 复制成员：成员资料里新增「复制成员」，按原成员预填新增表单——名字取「原名去尾部数字 + 最小未占用序号」（玄策 → 玄策2），
@@ -761,13 +761,13 @@
 
 ## 0.4.119 - 2026-11-17
 
-**在「文渊阁·PMO」会话里说话等于在文渊阁主对话里说话；宿主模型不再自己跑**
+**在「AI Colleagues·PMO」会话里说话等于在AI Colleagues主对话里说话；宿主模型不再自己跑**
 
-- il2c 11-17 16:33：Human 在桌面版的「【il2c】文渊阁·PMO」会话里发「继续」。插件只认文渊阁主对话，账本没有 Human 消息，
+- il2c 11-17 16:33：Human 在桌面版的「【il2c】AI Colleagues·PMO」会话里发「继续」。插件只认AI Colleagues主对话，账本没有 Human 消息，
   自主预算（满 3 批）的暂停不解除、墨渊不被叫醒；宿主模型自己代办，send_message 与 team 都办不成，还让 Human「去点一下墨渊的席位」；
 - 宿主会话的闸（0.4.118 的 `host-notice-gate` 扩为 `lib/runtime/host-session-gate.js`）：宿主会话每个回合的首步一律拒绝，
   回合以 `blocked` 收口、不发模型请求；被拒前先把话转走：
-  - Human 的文字以 Human 身份发进该项目主对话（与在文渊阁里发言同一条路径：解除暂停、转给项目负责人）；转发失败时放行，让宿主模型接住；
+  - Human 的文字以 Human 身份发进该项目主对话（与在AI Colleagues里发言同一条路径：解除暂停、转给项目负责人）；转发失败时放行，让宿主模型接住；
   - 成员用 send_message 发给宿主的话（r38 E2E 实见：成员把宿主当主理人汇报），以该成员身份发进主对话；
   - 成员完成通知照旧丢弃；
   - 诊断行合为 `host.turn.blocked`（含 Human / 成员 / 通知条数与消息来源种类），失败行 `host.human.forward.fail` / `host.member.forward.fail`；
@@ -964,10 +964,10 @@
 **夜间 SkillOpt 环能从 DSH 会话里学习**
 
 - **新增 `dsh` 会话来源**：引擎此前只认 claude/codex/copilot/cursor/pi/opencode，DeepSeek Harness 的会话
-  （含文渊阁成员）一条也读不到——il2c 里 agent 写进 `~/.skillopt-sleep/config.json` 的
+  （含AI Colleagues成员）一条也读不到——il2c 里 agent 写进 `~/.skillopt-sleep/config.json` 的
   `transcript_source: "dsh_team"` 让引擎每晚报 `Unknown transcript source`，删掉后又只扫到 0 个会话。
   `harvest_dsh.py` 读 `<DSH_HOME>/sessions/*/*/session.v4.jsonl.zstd`：按会话头的 `cwd` 匹配项目（只解码
-  首行即可排除别的项目）。`user/message` 按 `source.kind` 取意图：`user`（人）、`agent-message`（文渊阁的
+  首行即可排除别的项目）。`user/message` 按 `source.kind` 取意图：`user`（人）、`agent-message`（AI Colleagues的
   任务唤醒以 relay 投递，il2c 成员会话 37 条 relay 对 1 条 user）、`ai-team`（插件纠偏，同时记为负反馈
   `neg:ai-team-correction`）；`time-context` / `runtime-context` / `skill-catalog` / `subagent-settled` 等宿主
   记账不算意图。激活提示词开头的成员身份段（「你是 X（角色）。你的个性与工作方式：…」）剥掉再挖——未剥时
@@ -985,7 +985,7 @@
 
 ## 0.4.102 - 2026-11-16
 
-**DSH Desktop 侧边栏缺「文渊阁」入口（#26）**
+**DSH Desktop 侧边栏缺「AI Colleagues」入口（#26）**
 
 - `package.json` 的 `exports` 补上 `"./package.json"`。DSH Desktop 宿主没有 `loader.internal` 时，
   `dsh-client-modules` 的 `locatePkgJson` 走 CJS 回退 `createRequire(baseUrl).resolve('<pkg>/package.json')`；
@@ -1203,7 +1203,7 @@ r09 一轮 46 次，失败计数全部来自这里。回帖本身没有错，只
 - 每项目一个 PMO 会话（`index.js` `ensureParent(projectRuntime)`、`lib/runtime/host-agent.js`）：
   按项目工作区创建/恢复，**不再借用 Human 根会话**；恢复时核对 cwd（活会话与冷会话都核），不一致即
   另建；建好后 `bindHostSession` 写回本项目账本、`attachSession` 归入工作区、标题
-  「【项目名】文渊阁·PMO」。无工作区直接 `E_WORKSPACE_REQUIRED`；
+  「【项目名】AI Colleagues·PMO」。无工作区直接 `E_WORKSPACE_REQUIRED`；
 - 谱系迁移（`lib/ledger/fold.js`，`FOLD_STATE_VERSION` 4→5）：`team/host-bound` 换 PMO 会话时，把
   已有会话的成员标为 `routeStale`，下次唤醒在新 PMO 子树下重建（否则 `sendMessage` 被
   UNAUTHORIZED 拒）；
@@ -2422,12 +2422,12 @@ npm error 409 Conflict - Cannot publish over previously staged version "0.4.55".
 
 ## 0.3.8 — 2026-11-09
 
-- 收件箱「对话」返回改为文渊阁内部主对话，不再依赖宿主 `layout.selectPanel(conversation)`；
+- 收件箱「对话」返回改为AI Colleagues内部主对话，不再依赖宿主 `layout.selectPanel(conversation)`；
 - 修复空收件箱点击返回出现 “spike：宿主没有可用的 layout…” 的错误提示。
 
 ## 0.3.7 — 2026-11-09
 
-- 侧栏 PanelIcon 真正使用文渊阁印章图标（此前后仍是 loop 占位符）；
+- 侧栏 PanelIcon 真正使用AI Colleagues印章图标（此前后仍是 loop 占位符）；
 - 图标同步到 npm 包、README 和市场条目。
 
 ## 0.3.6 — 2026-11-09
@@ -2451,7 +2451,7 @@ npm error 409 Conflict - Cannot publish over previously staged version "0.4.55".
 
 ## 0.3.3 — 2026-11-09
 
-- 产品显示名改为「文渊阁」（Wenyuan Pavilion），取藏修、校勘、纂辑之意；
+- 产品显示名改为「AI Colleagues」（Wenyuan Pavilion），取藏修、校勘、纂辑之意；
 - 保持包名 `@suifei/dsh-ai-team` 与内部 Team 域对象不变。
 
 ## 0.3.2 — 2026-11-09

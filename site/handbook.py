@@ -96,10 +96,10 @@ def articles(root: Path, version: str) -> list[tuple[str, str, str]]:
 
     add("start", "快速开始",
         "> **安装前请确认权限**\n>\n> " + _part(install, "在可信工作区使用"),
-        "## 安装文渊阁",
+        "## 安装AI Colleagues",
         _part(install, "**桌面版**", "点侧栏"),
         "## 用一句话创建项目",
-        _part(task, "第一次打开文渊阁"),
+        _part(task, "第一次打开AI Colleagues"),
         "可以先用一个小目标试跑，写清希望看到的结果和核对方法。",
         "```text\n整理订单导出说明，分别用一笔中文订单和一笔英文订单验证，附上导出样例和检查结果。\n```",
         "[查看新建项目](gallery.html#6) · [给已有项目派任务](dispatch.html) · [安装排查](trouble.html)")
@@ -194,14 +194,14 @@ def articles(root: Path, version: str) -> list[tuple[str, str, str]]:
         "[查看成员技能](gallery.html#33) · [查看移除确认](gallery.html#34) · [查看团队管理](gallery.html#11) · [查看验收方法](reviews.html)")
 
     add("trouble", "安装与运行排查",
-        "## 打开文渊阁时出现 503", guide["打开文渊阁后提示 503"],
+        "## 打开AI Colleagues时出现 503", guide["打开AI Colleagues后提示 503"],
         "## 交办后没有新任务",
         "先看交办回执，再检查项目是否已经指定工作目录、项目运行开关是否打开。已送达表示消息进入了负责人会话。进入「并发」可以区分正在等待运行名额的成员和正在等待验收人的任务。",
         "## 长时间运行时的内存保护", readme["长时间运行时的内存保护"],
         f"[提交问题]({REPO}/issues/new/choose) · [查看最近更新](changes.html)")
 
     add("mobile", "DSH Go 手机端",
-        _section_with_children(root / "GUIDE.md", "在 DSH Go 手机端经 DSH Remote 使用文渊阁"),
+        _section_with_children(root / "GUIDE.md", "在 DSH Go 手机端经 DSH Remote 使用AI Colleagues"),
         "经 DSH Remote 使用 `/ai-team 概览`、`wenyuan-overview` 技能和原生只读工具卡；完整工作台仍在 DSH Web / Desktop。 [命令概览](gallery.html#31) · [只读工具卡](gallery.html#32)")
 
     changes = list(_sections(root / "CHANGELOG.md", "h2"))[:4]

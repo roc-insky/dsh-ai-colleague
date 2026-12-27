@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="./icon.svg" width="88" height="88" alt="文渊阁" />
+  <img src="./icon.svg" width="88" height="88" alt="AI Colleagues" />
 </p>
 
-<h1 align="center">文渊阁</h1>
+<h1 align="center">AI Colleagues</h1>
 
 <p align="center">
   <strong>DeepSeek Harness 的 AI 团队工作台</strong>
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://suifei.github.io/dsh-ai-team/"><strong>文渊阁官网</strong></a>　·　
+  <a href="https://suifei.github.io/dsh-ai-team/"><strong>AI Colleagues官网</strong></a>　·　
   <a href="https://suifei.github.io/dsh-ai-team/start.html">使用手册</a>　·　
   <a href="https://suifei.github.io/dsh-ai-team/gallery.html#1">界面导览</a>　·　
   <a href="https://suifei.github.io/dsh-ai-team/changes.html">更新记录</a>
@@ -33,7 +33,7 @@
 
 上图是 **PC 完整工作台**：从总览点指标查看对应任务，按 **G** 再按 **F** 搜索项目、成员和卡片。**DSH Go 经 DSH Remote** 连接主机时使用普通会话里的 `/ai-team` 命令和只读工具卡，详见[DSH Go Remote-only 指南](https://github.com/suifei/dsh-ai-team/blob/main/DSH-GO.md)。
 
-打开或离开文渊阁时，DSH 侧栏保持原样。想给工作区多留些空间，可以手动收起。对比[侧栏展开](https://suifei.github.io/dsh-ai-team/gallery.html#27)和[手动收起](https://suifei.github.io/dsh-ai-team/gallery.html#28)的效果（DSH Web 模拟 macOS 布局）。
+打开或离开AI Colleagues时，DSH 侧栏保持原样。想给工作区多留些空间，可以手动收起。对比[侧栏展开](https://suifei.github.io/dsh-ai-team/gallery.html#27)和[手动收起](https://suifei.github.io/dsh-ai-team/gallery.html#28)的效果（DSH Web 模拟 macOS 布局）。
 
 [验收分流](https://suifei.github.io/dsh-ai-team/gallery.html#1) · [工作区](https://suifei.github.io/dsh-ai-team/gallery.html#5) · [团队管理](https://suifei.github.io/dsh-ai-team/gallery.html#11) · [依赖画布](https://suifei.github.io/dsh-ai-team/gallery.html#13) · [小窗口与深色](https://suifei.github.io/dsh-ai-team/gallery.html#18) · [交办与回放](https://suifei.github.io/dsh-ai-team/gallery.html#22)
 
@@ -51,7 +51,7 @@
 
 ## 从一句话到一张任务卡
 
-第一次打开文渊阁，点 **新建项目**，写下想完成的事。确认工作目录后点 **创建并交办**，插件会根据目标取名并把首条消息交给新团队。想先看看团队配置，可以展开「名称和团队」或选择「仅创建项目」。
+第一次打开AI Colleagues，点 **新建项目**，写下想完成的事。确认工作目录后点 **创建并交办**，插件会根据目标取名并把首条消息交给新团队。想先看看团队配置，可以展开「名称和团队」或选择「仅创建项目」。
 
 在项目的主对话、看板、任务中心或总览，点右上角 **＋ 派任务**。写一句「修复订单导出乱码，用中文和英文订单各验一次，附上结果」，可直接粘贴截图或拖入文件。点 **派任务** 或按 **Ctrl / ⌘ + Enter**，项目负责人会收到交办，无需 @ 成员。回执里可以打开原消息，团队关联任务后可直接点卡号跟进。
 
@@ -146,7 +146,7 @@
 
 工作区和画布使用虚构项目演示。交办和并行验收在隔离的 DSH 0.3.0-rc.4 中使用演示订单和受控模型回复，验证宿主调度、工具调用和逐卡验收。实际模型的速度与交付质量需按具体任务评估。
 
-**为什么成员会陆续出现在侧栏？** 同时新建、恢复或结束多个会话时，DSH 需要反复刷新列表。文渊阁让各项目共用一条队列，根据宿主处理速度和工作台绘制进度错开会话变更。成员一旦收到任务就能并行工作，无需等上一位交单。工作台关闭或断线时，队列仍会继续推进。
+**为什么成员会陆续出现在侧栏？** 同时新建、恢复或结束多个会话时，DSH 需要反复刷新列表。AI Colleagues让各项目共用一条队列，根据宿主处理速度和工作台绘制进度错开会话变更。成员一旦收到任务就能并行工作，无需等上一位交单。工作台关闭或断线时，队列仍会继续推进。
 
 <details>
 <summary>再看一个例子，部分前置任务已经完成时，怎么找出仍在等待的步骤？</summary>
@@ -229,9 +229,9 @@
 
 DSH 内存紧张时，工作台会提示暂停派发。已经开始的回合可以继续，新消息排队等待。内存回落后只恢复运行中的项目，手动停止的项目仍由你启动。这项保护无法限制宿主或其他插件自身的内存使用。
 
-## 文渊阁能做什么
+## AI Colleagues能做什么
 
-| 你想做的事 | 在文渊阁里怎么做 |
+| 你想做的事 | 在AI Colleagues里怎么做 |
 | --- | --- |
 | 用一个真实样本试跑团队 | 在 DSH 会话输入 `/ai-team 开工` 并描述目标，核对成员和第一张卡。PMO 自动开启时，可按蓝图和试跑证据推进内部确认；需要你决定的事项进收件箱。 |
 | 让成员交出可复核的结果 | 每张卡写清负责人、依赖和验收项。交单前自动核对声明的文件、Git HEAD、门禁输出和进程退出码；缺证时执行人可原卡补交，通过后再由验收人独立复核。 |
@@ -292,7 +292,7 @@ il2c 的 7 张依赖卡、9 份原始交单在隔离环境中复测。把门禁�
 
 ### 参考的公开工程实践
 
-| 公开设计 | 文渊阁的实现 |
+| 公开设计 | AI Colleagues的实现 |
 | --- | --- |
 | 常驻 Agent 在事件到来时工作，结束后保存进展。[Anthropic · Building always-on agents](https://claude.com/resources/articles/building-always-on-agents) | 收件箱保存待处理事件，定时器记录下次跟进，发件箱保留已发送的通知。宿主重启后可继续派发。 |
 | 执行和评估分工，依据反馈修订。[Anthropic · Building effective agents](https://www.anthropic.com/research/building-effective-agents) | 执行人提交，独立验收人检查实物；退回理由、下一次交单和验收结论都能追溯到同一张卡。 |
@@ -316,31 +316,31 @@ dsh plugin --profile web add "@suifei/dsh-ai-team"
 dsh --profile web --no-open --port 33271
 ```
 
-点侧栏 **文渊阁**，选择工作目录并创建项目。第一张卡先写明要交付什么、谁来验收，以及用什么证据判断完成。
+点侧栏 **AI Colleagues**，选择工作目录并创建项目。第一张卡先写明要交付什么、谁来验收，以及用什么证据判断完成。
 
-**DSH Go（Android 手机端，经 DSH Remote）**　文渊阁只走 DSH 原生能力，不安装或调用 DSH Go 原生桥接插件。在运行 DSH 的主机上安装 `@suifei/dsh-ai-team` 并启动 DSH Web，再用 `ds-harness-remote` 的 host 角色接入；在 DSH Go 的远程主机里连接后，打开普通会话即可使用：
+**DSH Go（Android 手机端，经 DSH Remote）**　AI Colleagues只走 DSH 原生能力，不安装或调用 DSH Go 原生桥接插件。在运行 DSH 的主机上安装 `@suifei/dsh-ai-team` 并启动 DSH Web，再用 `ds-harness-remote` 的 host 角色接入；在 DSH Go 的远程主机里连接后，打开普通会话即可使用：
 
 - **命令**：输入 `/ai-team` 查看帮助，`/ai-team 概览` 直接返回当前项目、团队、任务状态与收件箱摘要。建队、开工、编制、任务和分派等已有命令照常可用，不需要模型先生成原生面板。
-- **只读工具卡**：问“看看文渊阁团队进展”时，模型调用人类主会话可用的 `wenyuan_overview`。DSH Go 把普通工具结果里的 `dsh-go/view` 渲染成原生只读卡片，显示目标、进行中/待验收/待领取/已完成计数、成员与收件箱、受阻数和当前任务。卡片随对话记录经 DSH Remote 到达手机，不经过原生桥接路由；卡片只读，修改仍用命令或完整工作台。
+- **只读工具卡**：问“看看AI Colleagues团队进展”时，模型调用人类主会话可用的 `wenyuan_overview`。DSH Go 把普通工具结果里的 `dsh-go/view` 渲染成原生只读卡片，显示目标、进行中/待验收/待领取/已完成计数、成员与收件箱、受阻数和当前任务。卡片随对话记录经 DSH Remote 到达手机，不经过原生桥接路由；卡片只读，修改仍用命令或完整工作台。
 - **技能**：`wenyuan-overview` 技能告诉模型何时调用概览、如何摘要，以及写操作应改用哪些命令或 Web 工作台。
 
-完整图形工作台（交办、画布、团队管理、修改任务和工作区）继续在 DSH Web / Desktop 使用；DSH Remote 中转不加载文渊阁的胶囊、顶栏、抽屉、原生面板或网页岛。当前连接方式、实测版本和边界见 [DSH Go Remote-only 指南](https://github.com/suifei/dsh-ai-team/blob/main/DSH-GO.md)。旧的桥接原生界面模式与相关截图已移除。
+完整图形工作台（交办、画布、团队管理、修改任务和工作区）继续在 DSH Web / Desktop 使用；DSH Remote 中转不加载AI Colleagues的胶囊、顶栏、抽屉、原生面板或网页岛。当前连接方式、实测版本和边界见 [DSH Go Remote-only 指南](https://github.com/suifei/dsh-ai-team/blob/main/DSH-GO.md)。旧的桥接原生界面模式与相关截图已移除。
 
 Remote-only 实测截图：[命令概览](https://suifei.github.io/dsh-ai-team/gallery.html#31) · [只读工具卡](https://suifei.github.io/dsh-ai-team/gallery.html#32)。
-<a id="打开文渊阁后提示-503"></a>
+<a id="打开AI Colleagues后提示-503"></a>
 <a id="只读编制巡检试跑"></a>
 
-[使用手册](./GUIDE.md) · [编制巡检试跑](./GUIDE.md#只读编制巡检试跑) · [503 排查](./GUIDE.md#打开文渊阁后提示-503)
+[使用手册](./GUIDE.md) · [编制巡检试跑](./GUIDE.md#只读编制巡检试跑) · [503 排查](./GUIDE.md#打开AI Colleagues后提示-503)
 
 ## 问题反馈与交流
 
 遇到安装、使用、插件兼容性问题，或有功能建议，欢迎加入 QQ 群 **515567968** 直接反馈，也可以在 GitHub [提交议题](https://github.com/suifei/dsh-ai-team/issues/new/choose)。
 
-安装本插件后，**文渊阁**标题右侧常驻两个图标：金色星形在浏览器打开 GitHub 仓库，欢迎顺手点 Star；蓝色 QQ 图标弹出问题反馈群，显示群号 **515567968**、说明和二维码，点关闭或按 Esc 收起。窄窗入口在顶部“目录”旁。弹层只读，不写项目或账本。
+安装本插件后，**AI Colleagues**标题右侧常驻两个图标：金色星形在浏览器打开 GitHub 仓库，欢迎顺手点 Star；蓝色 QQ 图标弹出问题反馈群，显示群号 **515567968**、说明和二维码，点关闭或按 Esc 收起。窄窗入口在顶部“目录”旁。弹层只读，不写项目或账本。
 
 | 标题右侧的 Star 与 QQ 入口 | 点 QQ 图标显示群号与二维码 |
 | --- | --- |
-| [![文渊阁标题右侧的星形和 QQ 图标](https://raw.githubusercontent.com/suifei/dsh-ai-team/v0.4.216/site/screens/community-entry.png)](https://suifei.github.io/dsh-ai-team/gallery.html#35) | [![问题反馈 QQ 群弹层显示 515567968 与二维码](https://raw.githubusercontent.com/suifei/dsh-ai-team/v0.4.216/site/screens/community-qq.png)](https://suifei.github.io/dsh-ai-team/gallery.html#36) |
+| [![AI Colleagues标题右侧的星形和 QQ 图标](https://raw.githubusercontent.com/suifei/dsh-ai-team/v0.4.216/site/screens/community-entry.png)](https://suifei.github.io/dsh-ai-team/gallery.html#35) | [![问题反馈 QQ 群弹层显示 515567968 与二维码](https://raw.githubusercontent.com/suifei/dsh-ai-team/v0.4.216/site/screens/community-qq.png)](https://suifei.github.io/dsh-ai-team/gallery.html#36) |
 
 <p>
   <img src="https://raw.githubusercontent.com/suifei/dsh-ai-team/main/media/feedback/qq-group-515567968.jpg" width="300" alt="问题反馈 QQ 群 515567968 二维码" />
@@ -372,7 +372,7 @@ Remote-only 实测截图：[命令概览](https://suifei.github.io/dsh-ai-team/g
 
 ## 最近更新
 
-**0.4.216**　文渊阁标题右侧新增 GitHub Star 和问题反馈 QQ 群两个入口：星形在浏览器打开仓库，QQ 图标弹出群号 515567968 与二维码。
+**0.4.216**　AI Colleagues标题右侧新增 GitHub Star 和问题反馈 QQ 群两个入口：星形在浏览器打开仓库，QQ 图标弹出群号 515567968 与二维码。
 
 **0.4.215**　成员资料现在可以真正移除技能：每份技能旁新增「移除 ×」，确认后只解除该成员的引用，不删除已安装的技能文件，也不影响其他成员。
 
@@ -384,7 +384,7 @@ Remote-only 实测截图：[命令概览](https://suifei.github.io/dsh-ai-team/g
 
 **0.4.204**　主对话随工作区宽度展开，顶部优先显示项目名。左侧新增「官网与手册」。[查看界面](https://suifei.github.io/dsh-ai-team/gallery.html#29)
 
-**0.4.203**　文渊阁不再自动收起 DSH 侧栏。macOS 手动收起侧栏后，左上角的窗口按钮和文渊阁标题分开显示。[查看展开和收起效果](https://suifei.github.io/dsh-ai-team/gallery.html#27)
+**0.4.203**　AI Colleagues不再自动收起 DSH 侧栏。macOS 手动收起侧栏后，左上角的窗口按钮和AI Colleagues标题分开显示。[查看展开和收起效果](https://suifei.github.io/dsh-ai-team/gallery.html#27)
 
 **0.4.202**　点头像就能在工作区继续成员对话，切换任务时保留草稿。点铅笔打开新版成员资料。[查看对话](https://suifei.github.io/dsh-ai-team/gallery.html#25) · [查看资料](https://suifei.github.io/dsh-ai-team/gallery.html#26)
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-// #65：文渊阁对话框的 @成员 与图片/文件。按 <composer-rich> 标记取出与界面同一份的纯函数单测。
+// #65：AI Colleagues对话框的 @成员 与图片/文件。按 <composer-rich> 标记取出与界面同一份的纯函数单测。
 const source = readFileSync(new URL('../client.js', import.meta.url), 'utf8');
 const block = source.slice(source.indexOf('// <composer-rich>'), source.indexOf('// </composer-rich>'));
 const fns = vm.runInNewContext(`${block}\n({ mentionQuery, mentionCandidates, applyMention, attachmentKind, fmtBytes })`);

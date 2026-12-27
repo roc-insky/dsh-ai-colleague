@@ -51,7 +51,7 @@ test('overview snapshot projects the existing bootstrap counts without writes or
 });
 
 test('overview snapshot is safe before boot, when bootstrap throws, and with no project', () => {
-  assert.deepEqual(wenyuanOverviewSnapshot(null), { ok: false, error: { code: 'E_NOT_READY', message: '文渊阁正在载入，请稍后再查看。' } });
+  assert.deepEqual(wenyuanOverviewSnapshot(null), { ok: false, error: { code: 'E_NOT_READY', message: 'AI Colleagues正在载入，请稍后再查看。' } });
   const broken = { activeProjectId: 'p1', service: { bootstrap: () => { throw new Error('not ready'); } } };
   assert.equal(wenyuanOverviewSnapshot(broken).ok, false);
   const empty = wenyuanOverviewSnapshot({ service: { bootstrap: () => ({ project: null }) } });
@@ -60,7 +60,7 @@ test('overview snapshot is safe before boot, when bootstrap throws, and with no 
 
 test('text overview is useful without a model and reports the same snapshot', () => {
   const text = formatWenyuanOverview(wenyuanOverviewSnapshot(booted));
-  assert.match(text, /^文渊阁 · 我的项目/);
+  assert.match(text, /^AI Colleagues · 我的项目/);
   assert.match(text, /目标：把事交给团队/);
   assert.match(text, /任务：共 12 项 · 待领取 9 · 进行中 1 · 待验收 1 · 已完成 1/);
   assert.match(text, /团队：2 人 · 1 人正在执行 · 受阻任务 1 项/);
@@ -76,7 +76,7 @@ test('text overview is useful without a model and reports the same snapshot', ()
 test('DSH Go read-only card is small, JSON-only, v1 and bounded', () => {
   const view = wenyuanOverviewCard(wenyuanOverviewSnapshot(booted));
   assert.equal(view.type, 'stack');
-  assert.match(view.title, /文渊阁 · 我的项目 · 1 进行中 \/ 9 待领取/);
+  assert.match(view.title, /AI Colleagues · 我的项目 · 1 进行中 \/ 9 待领取/);
   const metrics = view.children.find((node) => node.type === 'row').children.filter((node) => node.type === 'metric');
   assert.deepEqual(metrics.map((node) => [node.label, node.value]), [['进行中', 1], ['待验收', 1], ['待领取', 9], ['已完成', 1]]);
   const rows = view.children.find((node) => node.type === 'list').items;
@@ -94,7 +94,7 @@ test('DSH Go read-only card is small, JSON-only, v1 and bounded', () => {
   assert.deepEqual(JSON.parse(text), view);
   assert.equal(wenyuanOverviewCard({ ok: false }), null);
   const noProject = wenyuanOverviewSnapshot({ service: { bootstrap: () => ({ project: null }) } });
-  assert.equal(wenyuanOverviewCard(noProject).title, '文渊阁 · 尚无项目');
+  assert.equal(wenyuanOverviewCard(noProject).title, 'AI Colleagues · 尚无项目');
 });
 
 test('toolCard never fails a tool call and drops oversized views', () => {
@@ -144,12 +144,12 @@ test('/ai-team 概览 is a read-only command action that needs no workspace or m
   assert.match(command.input.hint, /概览/);
   const response = await command.handler({ agent: { session: { id: 'plain-root', header: {} } }, rawInput: '概览', signal: new AbortController().signal });
   assert.equal(response.kind, 'success');
-  assert.match(response.text, /^文渊阁 · 我的项目/);
+  assert.match(response.text, /^AI Colleagues · 我的项目/);
   assert.match(response.text, /只读摘要/);
   assert.deepEqual(events, [], 'the read-only command must not dispatch ledger work');
   const englishAlias = await command.handler({ rawInput: 'overview', signal: new AbortController().signal });
   assert.equal(englishAlias.kind, 'success');
-  assert.match(englishAlias.text, /^文渊阁 · 我的项目/);
+  assert.match(englishAlias.text, /^AI Colleagues · 我的项目/);
   const help = await command.handler({ rawInput: '', signal: new AbortController().signal });
   assert.match(help.text, /\/ai-team 概览（或 overview） 只读查看/);
   const without = sessionTeamCommand({ diag: { append: () => {} } });

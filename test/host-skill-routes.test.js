@@ -101,7 +101,7 @@ test('host skills are scoped to the member workspace and survive saving as a tal
 	});
 	const project = await (await fetch(`${endpoint}?project=prj_main`)).json();
 	assert.equal(project.workspace, projectDir);
-	assert.equal(project.targetRoot, 'project-dsh:' + resolve(projectDir), '导入使用文渊阁的工作目录');
+	assert.equal(project.targetRoot, 'project-dsh:' + resolve(projectDir), '导入使用AI Colleagues的工作目录');
 	assert.ok(project.skills.some((skill) => skill.name === 'project-pack'));
 	const memberEndpoint = `${endpoint}?project=prj_main&member=mem_local`;
 	const member = await (await fetch(memberEndpoint)).json();

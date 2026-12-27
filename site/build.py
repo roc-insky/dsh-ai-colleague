@@ -19,7 +19,7 @@ TITLES = {key: title for key, title, _ in PAGES}
 NPM = "https://www.npmjs.com/package/@suifei/dsh-ai-team"
 ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
 STAR = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 6.4 7 1-5 5 1.2 7L12 18l-6.2 3.4 1.2-7-5-5 7-1Z"/></svg>'
-LOGO = (ROOT / "icon.svg").read_text(encoding="utf8").replace('role="img" aria-label="文渊阁"', 'aria-hidden="true"')
+LOGO = (ROOT / "icon.svg").read_text(encoding="utf8").replace('role="img" aria-label="AI Colleagues"', 'aria-hidden="true"')
 
 
 def layout(slug, title, content, kind):
@@ -27,17 +27,17 @@ def layout(slug, title, content, kind):
     current = "start" if kind == "docs" and slug != "changes" else slug
     nav = "".join('<a href="{}.html"{}>{}</a>'.format(key, ' aria-current="page"' if key == current else '', text)
                   for key, text in links)
-    brand = f'<a class="brand" href="index.html">{LOGO}文渊阁</a>'
+    brand = f'<a class="brand" href="index.html">{LOGO}AI Colleagues</a>'
     return f'''<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(title)} · 文渊阁</title>
-<meta name="description" content="文渊阁是 DeepSeek Harness 的 AI 团队工作台，支持 DSH 桌面版、浏览器版和经 DSH Remote 连接的 DSH Go 手机端。用一句话交办任务，跟进分工、交付和独立验收。">
+<title>{escape(title)} · AI Colleagues</title>
+<meta name="description" content="AI Colleagues是 DeepSeek Harness 的 AI 团队工作台，支持 DSH 桌面版、浏览器版和经 DSH Remote 连接的 DSH Go 手机端。用一句话交办任务，跟进分工、交付和独立验收。">
 <meta name="theme-color" content="#08182b">
 <link rel="canonical" href="{URL}{slug+'.html' if slug!='index' else ''}">
-<meta property="og:title" content="文渊阁 · {escape(title)}">
+<meta property="og:title" content="AI Colleagues · {escape(title)}">
 <meta property="og:image" content="{URL}pavilion.webp">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
@@ -48,7 +48,7 @@ def layout(slug, title, content, kind):
 <header class="mast"><div class="wrap">
 {brand}
 <nav id="top" aria-label="主导航">{nav}</nav>
-<a class="star" href="{REPO}" title="前往 GitHub 仓库，点击 Star 支持文渊阁">{STAR} GitHub Star</a>
+<a class="star" href="{REPO}" title="前往 GitHub 仓库，点击 Star 支持AI Colleagues">{STAR} GitHub Star</a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="top" aria-label="导航菜单"><span></span><span></span></button>
 </div></header>
 <main id="main">{content}</main>
@@ -84,12 +84,12 @@ def home():
   <div class="demo-note"><p aria-live="polite">{SHOTS[9][3]}</p><span>脱敏演示数据</span></div>
 </section>
 <section class="wrap steps"><h2>从交办到验收</h2><div>{steps}</div></section>
-<section class="wrap steps"><h2>在三个地方使用文渊阁</h2><div>
+<section class="wrap steps"><h2>在三个地方使用AI Colleagues</h2><div>
 <a href="start.html"><small>01</small><h3>DSH 桌面版 · 浏览器版{ARROW}</h3><p>完整工作台：交办、流程画布、并行验收、团队管理、协作回放与官网入口。</p></a>
 <a href="mobile.html"><small>02</small><h3>DSH Go · Remote-only{ARROW}</h3><p>通过 DSH Remote 连接主机后，在普通会话里用 /ai-team 概览；问团队进展，wenyuan_overview 返回原生只读卡片。</p></a>
 <a href="gallery.html#32"><small>03</small><h3>手机上的只读工具卡{ARROW}</h3><p>命令直接读取项目、成员、任务和收件箱摘要；真实 Remote 实测中，模型调用概览后 DSH Go 原生渲染只读卡片。</p></a>
 </div></section>
-<section class="closing"><div class="wrap"><div><h2>把第一件事交给文渊阁</h2><p>开源 · MIT 许可 · 适用于 DSH 桌面版、浏览器版和 DSH Go 手机端</p></div>
+<section class="closing"><div class="wrap"><div><h2>把第一件事交给AI Colleagues</h2><p>开源 · MIT 许可 · 适用于 DSH 桌面版、浏览器版和 DSH Go 手机端</p></div>
 <div class="ctas"><a class="gold" href="start.html">安装指南 {ARROW}</a><a class="outline" href="{REPO}">{STAR} 去 GitHub 点 Star</a></div></div></section>'''
 
 
@@ -141,7 +141,7 @@ def handbook(key, title, html):
   {"".join(links)}
   <p hidden id="no-result">没有匹配的章节</p>
 </nav>
-<article><div class="eyebrow">文渊阁 &nbsp; / &nbsp; 使用手册</div>
+<article><div class="eyebrow">AI Colleagues &nbsp; / &nbsp; 使用手册</div>
 <h1>{escape(title)}</h1>{html}
 <a class="following" href="{following}.html">继续阅读　{label}{ARROW}</a></article>
 <nav class="toc" aria-label="本页目录"><b>本页内容</b>{"".join(toc)}</nav>

@@ -607,8 +607,8 @@ test('capability checks combine the declared requirements and direct actions, ev
 	assert.match(fitSuggestion(edit,{...standard,tools:['apply_patch']},['write']),/标准模式/);
 	assert.match(fitSuggestion(edit,{...standard,workspace:'missing'},[]),/项目目录/);
 	const delegate='用 team 建卡并派给开发。';
-	assert.match(fitSuggestion(delegate,{...chat,tools:null},['team']),/文渊阁团队/);
-	assert.match(fitSuggestion(delegate,chat,[]),/文渊阁团队/);
+	assert.match(fitSuggestion(delegate,{...chat,tools:null},['team']),/AI Colleagues团队/);
+	assert.match(fitSuggestion(delegate,chat,[]),/AI Colleagues团队/);
 	assert.equal(fitSuggestion(delegate,{...standard,tools:['team']},['team']),delegate);
 });
 

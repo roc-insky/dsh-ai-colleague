@@ -10,7 +10,7 @@ import { planWakes } from '../lib/host/waker.js';
 import { describeAttachments, findMentions, messageContent, normalizeAttachments, plainMentionLinks } from '../lib/domain/rich-message.js';
 import { attachmentAt, displayName, readAttachment, uploadAttachment } from '../lib/host/attachment-routes.js';
 
-// #65：主对话的「需求内容」= 文字 + 图片/文件 + @成员；文渊阁对话框与 DSH 标准会话共用这一份实现。
+// #65：主对话的「需求内容」= 文字 + 图片/文件 + @成员；AI Colleagues对话框与 DSH 标准会话共用这一份实现。
 const image = { type: 'image', attachment: { attachmentId: 'img-1', mediaType: 'image/png', bytes: 10, width: 4, height: 3, name: '报错.png' } };
 const file = { type: 'file', attachment: { attachmentId: 'f-1', bytes: 20, name: 'spec.pdf' } };
 const human = { kind: 'human', memberId: 'h1' };

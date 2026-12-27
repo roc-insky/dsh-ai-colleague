@@ -1,4 +1,4 @@
-// SkillOpt-Sleep 的 `dsh` 会话来源：让夜间环能从 DeepSeek Harness 的会话（含文渊阁成员）里学习。
+// SkillOpt-Sleep 的 `dsh` 会话来源：让夜间环能从 DeepSeek Harness 的会话（含AI Colleagues成员）里学习。
 // 实机（il2c，11-16）：引擎只认 claude/codex/... 等来源，DSH 会话一条也读不到；agent 写进 config 的
 // transcript_source 'dsh_team' 让引擎每晚报 Unknown transcript source。
 import test from 'node:test';
@@ -99,13 +99,13 @@ test('dsh source digests the sessions opened in the project, member sessions inc
 		writeSession(home, '--ws-il2c--', [
 			header('member-1', workspace.replaceAll('\\', '/'), { parentSession: 'session-team-host-x', origin: 'subagent' }),
 			ev('turn/start', 1, { turn: 1 }),
-			// 文渊阁的任务唤醒以 agent-message relay 投递（il2c 实测：成员会话 37 条 relay、1 条 user）。
+			// AI Colleagues的任务唤醒以 agent-message relay 投递（il2c 实测：成员会话 37 条 relay、1 条 user）。
 			user(2, 'Agent lead sent a message: 【Task 边界】[青岚] Team event: #3 修复 csvstat 门禁，结果定义：verify.ps1 -Only csvstat 通过', 'agent-message'),
 			user(3, '<system-reminder>skills available</system-reminder>', 'skill-catalog'),
 			user(4, 'Time sampled while preparing turn 1, step 1: 2026-11-16T10:00:00+08:00', 'time-context'),
 			assistant(5, [{ type: 'reasoning', text: '私有推理，不得进入摘要' }, { type: 'text', text: '已修复，今夜 03:17 再复核一次。' }]),
 			ev('tool/call', 6, { turn: 1, step: 1, callId: 'c1', name: 'pwsh', arguments: '{"command":"secret args"}' }),
-			user(7, '【文渊阁·推进纪律】你刚才把行动推迟到了一个自然时间点：「今夜 03:17 再复核」。', 'ai-team'),
+			user(7, '【AI Colleagues·推进纪律】你刚才把行动推迟到了一个自然时间点：「今夜 03:17 再复核」。', 'ai-team'),
 			ev('tool/call', 8, { turn: 1, step: 2, callId: 'c2', name: 'team', arguments: '{}' }),
 			user(9, 'Background subagent x finished and will do no further work unless you send it more.', 'subagent-settled'),
 			user(10, '不对，还是失败，重新跑一遍'),

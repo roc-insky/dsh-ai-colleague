@@ -107,7 +107,7 @@ test('a notice with no closing message still says who settled and how; auxiliary
 });
 
 test('what Human types in the host session goes to the project main conversation, and the host model stays quiet (il2c 11-17 16:33)', async () => {
-	// il2c 11-17 16:33：Human 在「【il2c】文渊阁·PMO」里发「继续」，账本没有 Human 消息，
+	// il2c 11-17 16:33：Human 在「【il2c】AI Colleagues·PMO」里发「继续」，账本没有 Human 消息，
 	// 自主预算的暂停不解除；宿主模型代办办不成，还让 Human「去点一下墨渊的席位」。
 	const { rows, human, run } = gate();
 	assert.equal((await run({ agent: agentOf(HOST), messages: [say('继续'), context], turn: 197, step: 1 })).kind, 'reject');
