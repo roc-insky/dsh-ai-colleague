@@ -1,11 +1,8 @@
-<p align="center">
-  <img src="https://github.com/roc-insky/dsh-ai-colleague/blob/main/icon.svg" width="88" height="88" alt="AI Colleagues" />
-</p>
 
 <h1 align="center">AI Colleagues</h1>
 
 <p align="center">
-  <strong>DeepSeek Harness 的 AI 团队工作台</strong>
+  <strong>DeepSeek Harness 的 AI 团队工作台(基于dsh-ai-team二次开发)</strong>
 </p>
 
 <p align="center">
