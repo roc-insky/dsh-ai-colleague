@@ -88,6 +88,7 @@ import { collectDueWork, memoryContext } from './lib/host/always-on.js';
 import { deferredWakeStore } from './lib/runtime/deferred-wake-store.js';
 import { registerShellGuard } from './lib/runtime/shell-guard.js';
 import { registerOneShotToolGuard, registerStopGuard } from './lib/runtime/stop-guard.js';
+import { parseMcpDenyPrefixes, registerTeamMcpToolGuard } from './lib/runtime/mcp-tool-guard.js';
 import { registerTeamDiscipline, teamDisciplineText } from './lib/runtime/deferral-guard.js';
 import { createPromptSettings } from './lib/host/prompt-settings.js';
 import { registerHostSessionGate } from './lib/runtime/host-session-gate.js';
@@ -168,6 +169,11 @@ export const Config = z.object({
 	// 成员 shell 风险守卫：'warn' 只记诊断（默认），'block' 直接拒绝，'off' 不介入。
 	// 实机事故：成员写 serve.ps1 并用隐藏窗口拉起常驻进程，触发杀软报毒。
 	shellGuard: z.union(['off', 'warn', 'block']).default('warn'),
+	// 团队会话（PMO host 与成员）屏蔽的 MCP 工具名前缀，逗号分隔；默认屏蔽全部
+	// `mcp__*`。MCP 工具继承自 profile 根作用域，会把工具总数推过模型服务端的
+	// 128 上限，导致排在后面的 team/send_message/skill/write 被静默截断。
+	// 留空则不屏蔽任何 MCP 工具。
+	teamMcpDenyPrefixes: z.string().default('mcp__'),
 	// 有界自主：Human 每次操作后，PMO 最多自主推进（无 active Task 时开会、自拟下一批卡）几轮；
 	// 用尽即暂停并在主流告知，等 Human 续。0 = 从不自主推进。Issue #1：一句「在吗」跑 7 小时。
 	pmoMaxRounds: z.number().step(1).min(0).max(100).default(3),
@@ -2723,16 +2729,32 @@ export function apply(ctx, config = {}) {
 		// 子智能体——实机停止后 PMO 收到「成员被停」通知，又用 send_message 把成员续跑了 25 分钟。
 		let disposeStopGuard = () => {};
 		let disposeOneShotToolGuard = () => {};
+		let disposeTeamMcpToolGuard = () => {};
 		try {
 			const toolService = tools ?? serviceOf(ctx, 'tools');
+			const lifecycle = typeof ctx.on === 'function' ? (name, listener) => ctx.on(name, listener) : undefined;
+			const isTeamSession = (agent) => {
+				const header = agent?.session?.header;
+				const isTeamId = id => typeof id === 'string' && id !== ''
+					&& (id.startsWith('session-team-host-') || teamProjectOf(id) !== null);
+				return isTeamId(agent?.id) || isTeamId(header?.parentSession);
+			};
 			disposeStopGuard = registerStopGuard({ tools: toolService, projectOf: teamProjectOf, diag });
 			blueprintGuardReady = teamToolReady && typeof toolService?.guard === 'function';
 			disposeOneShotToolGuard = registerOneShotToolGuard({
 				deferred: deferredSkills,
 				tools: tools ?? serviceOf(ctx, 'tools'), agents: serviceOf(ctx, 'agents'),
 				needsTeamTool: teamToolReady ? id => id?.startsWith('session-team-host-') || teamProjectOf(id) !== null : undefined,
-				on: typeof ctx.on === 'function' ? (name, listener) => ctx.on(name, listener) : undefined,
+				on: lifecycle,
 				isOneShot: teamDiscipline.isOneShot, exempt: teamDiscipline.exempt, diag,
+			});
+			disposeTeamMcpToolGuard = registerTeamMcpToolGuard({
+				tools: toolService,
+				on: lifecycle,
+				agents: serviceOf(ctx, 'agents'),
+				isTeamSession,
+				denyPrefixes: parseMcpDenyPrefixes(config.teamMcpDenyPrefixes ?? 'mcp__'),
+				diag,
 			});
 		} catch (error) {
 			diag.append({ ev: 'stop.guard.fail', message: error?.message ?? String(error) });
@@ -4544,6 +4566,7 @@ export function apply(ctx, config = {}) {
 			try { disposeShellGuard(); } catch { /* already disposed */ }
 			try { disposeStopGuard(); } catch { /* already disposed */ }
 			try { disposeOneShotToolGuard(); } catch { /* already disposed */ }
+			try { disposeTeamMcpToolGuard(); } catch { /* already disposed */ }
 			try { teamDiscipline.dispose(); } catch { /* already disposed */ }
 			try { deferredWakes.dispose(); } catch { /* already disposed */ }
 			hostSessionGate.dispose();
