@@ -1,5 +1,5 @@
 /**
- * dsh-ai-team — Host half.
+ * dsh-ai-colleague — Host half.
  *
  * M1: one default Project backed by the plugin-owned append-only ledger.
  * The workbench reads `GET /ai-team/api/bootstrap`; writes go through

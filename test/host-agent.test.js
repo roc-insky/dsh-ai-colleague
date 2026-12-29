@@ -51,7 +51,7 @@ test('creates a Team Host Agent and never archives it', async () => {
 		agents: {
 			roots: () => [],
 			create: async (options) => {
-				assert.equal(options.meta.cwd, 'E:/works/dsh-ai-team');
+				assert.equal(options.meta.cwd, 'E:/works/dsh-ai-colleague');
 				assert.deepEqual(options.agentOptions, { provider: 'deepseek', model: 'deepseek-chat' });
 				return { agent: { id: options.sessionId }, dispose: async () => { disposed.push(options.sessionId); } };
 			},
@@ -62,7 +62,7 @@ test('creates a Team Host Agent and never archives it', async () => {
 			archiveSession: async (id) => { archived.push(id); },
 			unarchiveSession: async (id) => { unarchived.push(id); },
 		},
-		cwd: 'E:/works/dsh-ai-team',
+		cwd: 'E:/works/dsh-ai-colleague',
 		newSessionId: () => 'session-team-host-1',
 	});
 	assert.equal(result.created, true);
@@ -90,7 +90,7 @@ test('unarchives a Team Host archived by an earlier revision', async () => {
 			unarchiveSession: async (id) => { unarchived.push(id); },
 		},
 		resumeSessionId: 'session-host-persisted',
-		cwd: 'E:/works/dsh-ai-team',
+		cwd: 'E:/works/dsh-ai-colleague',
 	});
 	assert.deepEqual(unarchived, ['session-host-persisted']);
 });
@@ -109,7 +109,7 @@ test('resumes the persisted Team Host instead of creating a new parent', async (
 		},
 		workspaceRegistry: { archivedSessionIds: [], unarchiveSession: async () => {} },
 		resumeSessionId: 'session-host-persisted',
-		cwd: 'E:/works/dsh-ai-team',
+		cwd: 'E:/works/dsh-ai-colleague',
 	});
 	assert.equal(result.agent.id, 'session-host-persisted');
 	assert.equal(result.resumed, true);

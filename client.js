@@ -1,5 +1,5 @@
 /**
- * dsh-ai-team — Client half (M2.5 workbench).
+ * dsh-ai-colleague — Client half (M2.5 workbench).
  *
  * A three-pane project workbench rendered inside the DSH `main` slot:
  *   left  = page nav + Project tree + Agents

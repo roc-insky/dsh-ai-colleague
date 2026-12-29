@@ -1,4 +1,4 @@
-# dsh-ai-team bundle patch: mounts the Host half.
+# dsh-ai-colleague bundle patch: mounts the Host half.
 # The Client half is discovered from this package's `dsh.client` declaration.
 # AI Team members run with full access. These patches apply to the profile
 # where the plugin is installed, including the built-in desktop and web profiles.
