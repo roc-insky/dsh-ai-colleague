@@ -1,14 +1,78 @@
-# AI Colleagues 图文教程
+# AI Colleagues
 
-> 本文件用于审阅，不是仓库里的 README。建议确认后将下面的教程放在项目简介之后、现有「从一句话到一张任务卡」之前；保留原有章节和链接。旧版截图已移除，等待补拍当前版本。
+AI Colleagues 是 DeepSeek Harness（DSH）的 AI 团队工作台。你给出目标和验收标准，项目主理人负责协调分工，成员执行并提交证据，验收人按任务卡复核。
+
+## 安装
+
+> **只在可信工作区使用**：插件会把安装所在的 DSH profile 的沙箱设为 `danger-full-access`，审批策略设为 `never`。任务内要求你确认的操作仍需另行确认。
+
+插件要求 Node.js `>=22.19`，支持的 DSH 版本为 `>=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0`。下面命令中的 `dsh` 指 DSH 自带的 CLI：DSH Desktop 使用桌面版自带的 `dsh`；从源码运行 DSH 时，把 `dsh` 换成 `pnpm dsh`。
+
+### 从本地源码安装（当前方式）
+
+本仓库的包尚未发布到 npm，请直接把本地 checkout 链接进 DSH profile。
+
+1. 先在仓库目录安装插件自己的依赖。DSH 的本地链接安装不会自动安装插件的 `node_modules`，跳过这一步启动时会报 `ERR_MODULE_NOT_FOUND`：
+
+   ```sh
+   cd /path/to/dsh-ai-colleague
+   pnpm install --frozen-lockfile
+   ```
+
+2. 把当前 checkout 安装到 profile。在仓库目录执行时 `.` 会锚定到当前目录：
+
+   ```sh
+   # 浏览器版
+   dsh plugin --profile web add .
+   # 桌面版：先打开一次 DSH Desktop 初始化 desktop profile 并完全退出
+   dsh plugin --profile desktop add .
+   ```
+
+   也可以使用绝对路径：`dsh plugin --profile web add /path/to/dsh-ai-colleague`。
+
+3. 启动或重启 DSH 使插件生效。浏览器版：
+
+   ```sh
+   dsh --profile web --no-open --port 33271
+   ```
+
+   然后打开终端输出的完整 URL。桌面版重新打开 DSH Desktop 即可。侧栏出现 **AI Colleagues** 即安装成功。
+
+4. 需要回读安装版本时：
+
+   ```sh
+   dsh plugin --profile web list "@rocinsky/dsh-ai-colleagues" --depth 0
+   ```
+
+   桌面版把 `web` 换成 `desktop`。
+
+### 从 npm 安装
+
+包发布到 npm 后，可以直接按包名安装：
+
+```sh
+dsh plugin --profile web add "@rocinsky/dsh-ai-colleagues"
+dsh plugin --profile desktop add "@rocinsky/dsh-ai-colleagues"
+```
+
+更新或卸载时把 `add` 换成 `update` 或 `remove`：
+
+```sh
+dsh plugin --profile web update "@rocinsky/dsh-ai-colleagues"
+dsh plugin --profile web remove "@rocinsky/dsh-ai-colleagues"
+```
+
+### 常见问题
+
+- **启动报 `Cannot find package '@deepseek-ai/schemastery'` 或 `module not found`**：本地 link 安装没有安装插件依赖。在仓库目录执行 `pnpm install --frozen-lockfile` 后重启 DSH。
+- **侧栏没有 AI Colleagues**：确认安装和启动使用的是同一个 profile（桌面版 `desktop`，浏览器版 `web`），并重启对应的 DSH 进程。
+- **浏览器版提示 503**：确认插件安装在当前 Web 进程使用的 profile，详见[使用手册](./GUIDE.md)。
+
+安装完成后，点侧栏的 **AI Colleagues** 打开工作台；普通会话里也可以输入 `/ai-team` 使用命令。下面用「整理订单导出的中英文验收清单」走一遍完整流程。
 
 ## 图文入门：从交办到验收
 
-AI Colleagues 是 DeepSeek Harness（DSH）的 AI 团队工作台。你给出目标和验收标准，项目主理人负责协调分工，成员执行并提交证据，验收人按任务卡复核。下面用「整理订单导出的中英文验收清单」走一遍流程。
-
 ### 1. 打开工作台，创建第一个项目
-
-还没有安装时，按下方「快速开始」选择 DSH Desktop 或 Web 的安装方式。其中的 npm 命令安装 `@rocinsky/dsh-ai-colleagues`；安装其他版本时，侧栏名称以所装版本为准。**只在可信工作区使用**：插件会把安装所在的 DSH 配置档设为完整文件访问权限，关闭宿主审批。任务内要求你确认的操作是另一回事，不替代宿主审批。
 
 打开 DSH，在侧栏点 **AI Colleagues → 新建项目**。填入下面的目标，选好团队可以使用的工作目录：
 
