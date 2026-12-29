@@ -1,4 +1,7 @@
 node_modules/
+.memsearch/
+.pnpm-store/
+.skillopt-sleep/
 *.log
 .tmp/
 coverage/

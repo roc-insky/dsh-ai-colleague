@@ -40,7 +40,7 @@ const plugin = JSON.parse(readFileSync(join(repo, 'package.json'), 'utf8'));
 writeFileSync(join(dir, 'package.json'), JSON.stringify({
 	name: CATALOG_PACKAGE,
 	version,
-	description: 'AI Colleagues（@suifei/dsh-ai-team）官方在线人才库：人才 talents/ 与团队 teams/，插件按 index.json 逐文件校验同步',
+	description: 'AI Colleagues（@rocinsky/dsh-ai-colleagues）官方在线人才库：人才 talents/ 与团队 teams/，插件按 index.json 逐文件校验同步',
 	license: plugin.license,
 	author: plugin.author,
 	homepage: plugin.homepage,
@@ -49,6 +49,6 @@ writeFileSync(join(dir, 'package.json'), JSON.stringify({
 	files: ['index.json', 'talents/**/*', 'teams/**/*', 'README.md', 'LICENSE'],
 	publishConfig: { access: 'public' },
 }, null, 2) + '\n');
-writeFileSync(join(dir, 'README.md'), `# ${CATALOG_PACKAGE}\n\nAI Colleagues（[@suifei/dsh-ai-team](https://www.npmjs.com/package/@suifei/dsh-ai-team)）官方在线人才库：${catalog.talents.size} 位人才、${catalog.teams.size} 个团队。\n\n不需要手动安装：在AI Colleagues「添加成员 → 人才市场」点「同步在线库」，插件按 \`index.json\` 逐文件下载、核对 sha256，落到 \`~/.dsh/ai-team/catalog/official/<版本>/\`。\n`);
+writeFileSync(join(dir, 'README.md'), `# ${CATALOG_PACKAGE}\n\nAI Colleagues（[@rocinsky/dsh-ai-colleagues](https://www.npmjs.com/package/@rocinsky/dsh-ai-colleagues)）官方在线人才库：${catalog.talents.size} 位人才、${catalog.teams.size} 个团队。\n\n不需要手动安装：在AI Colleagues「添加成员 → 人才市场」点「同步在线库」，插件按 \`index.json\` 逐文件下载、核对 sha256，落到 \`~/.dsh/ai-team/catalog/official/<版本>/\`。\n`);
 copyFileSync(join(repo, 'LICENSE'), join(dir, 'LICENSE'));
 console.log(JSON.stringify({ out: dir, version, files: index.files.length, talents: catalog.talents.size, teams: catalog.teams.size, skipped }, null, 2));
