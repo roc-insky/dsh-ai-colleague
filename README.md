@@ -137,4 +137,4 @@ Android 上的 **DSH Go** 可经 **DSH Remote** 连接已装插件的主机，�
 
 > 待实拍：DSH Go 命令概览和只读工具卡。
 
-**继续阅读：** [完整使用手册](https://github.com/roc-insky/dsh-ai-colleague/blob/main/GUIDE.md) · [DSH Go 连接方式与限制](https://github.com/roc-insky/dsh-ai-colleague/blob/main/DSH-GO.md) · [完整界面图库](https://suifei.github.io/dsh-ai-team/gallery.html)
+**继续阅读：** [完整使用手册](https://github.com/roc-insky/dsh-ai-colleague/blob/main/GUIDE.md) · [DSH Go 连接方式与限制](https://github.com/roc-insky/dsh-ai-colleague/blob/main/DSH-GO.md) · [完整界面图库](https://github.com/roc-insky/dsh-ai-colleague/tree/main/site/screens)

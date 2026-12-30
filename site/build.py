@@ -11,7 +11,8 @@ from handbook import REPO, articles
 
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
-URL = "https://suifei.github.io/dsh-ai-team/"
+URL = "https://github.com/roc-insky/dsh-ai-colleague"
+OG_IMAGE = f"{URL}/raw/main/site/pavilion.webp"
 VERSION = json.loads((ROOT / "package.json").read_bytes())["version"]
 SHOTS = json.loads((SITE / "screens.json").read_bytes())
 PAGES = articles(ROOT, VERSION)
@@ -36,9 +37,9 @@ def layout(slug, title, content, kind):
 <title>{escape(title)} · AI Colleagues</title>
 <meta name="description" content="AI Colleagues是 DeepSeek Harness 的 AI 团队工作台，支持 DSH 桌面版、浏览器版和经 DSH Remote 连接的 DSH Go 手机端。用一句话交办任务，跟进分工、交付和独立验收。">
 <meta name="theme-color" content="#08182b">
-<link rel="canonical" href="{URL}{slug+'.html' if slug!='index' else ''}">
+<link rel="canonical" href="{URL}">
 <meta property="og:title" content="AI Colleagues · {escape(title)}">
-<meta property="og:image" content="{URL}pavilion.webp">
+<meta property="og:image" content="{OG_IMAGE}">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="site.js"></script>
