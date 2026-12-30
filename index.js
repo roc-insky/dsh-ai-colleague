@@ -88,7 +88,7 @@ import { collectDueWork, memoryContext } from './lib/host/always-on.js';
 import { deferredWakeStore } from './lib/runtime/deferred-wake-store.js';
 import { registerShellGuard } from './lib/runtime/shell-guard.js';
 import { registerOneShotToolGuard, registerStopGuard } from './lib/runtime/stop-guard.js';
-import { parseMcpDenyPrefixes, registerTeamMcpToolGuard } from './lib/runtime/mcp-tool-guard.js';
+import { createTeamMcpToolDisclosure, parseMcpDenyPrefixes, registerTeamMcpToolGuard } from './lib/runtime/mcp-tool-guard.js';
 import { registerTeamDiscipline, teamDisciplineText } from './lib/runtime/deferral-guard.js';
 import { createPromptSettings } from './lib/host/prompt-settings.js';
 import { registerHostSessionGate } from './lib/runtime/host-session-gate.js';
@@ -2644,6 +2644,7 @@ export function apply(ctx, config = {}) {
 			diag.append({ ev: 'skillopt.fail', message: error?.message ?? String(error) });
 			console.warn('[ai-team] bundled SkillOpt tools failed:', error?.message ?? error);
 		}
+		const mcpToolDisclosure = createTeamMcpToolDisclosure({ diag });
 		let disposeTool = () => {};
 		let teamToolReady = false;
 		try {
@@ -2651,6 +2652,7 @@ export function apply(ctx, config = {}) {
 				? tools.register(createTeamTool({
 					diag,
 					deliveryTools,
+					mcpTools: mcpToolDisclosure,
 					getDelivery: exec => runtimeForAgent(exec?.agent?.id)?.service.delivery,
 					getTurn: progress.currentTurn,
 					getEvents: (exec) => (runtimeForAgent(exec?.agent?.id) ?? booted?.runtime)?.ledger.events ?? [],
@@ -2755,6 +2757,7 @@ export function apply(ctx, config = {}) {
 				isTeamSession,
 				denyPrefixes: parseMcpDenyPrefixes(config.teamMcpDenyPrefixes ?? 'mcp__'),
 				diag,
+				disclosure: mcpToolDisclosure,
 			});
 		} catch (error) {
 			diag.append({ ev: 'stop.guard.fail', message: error?.message ?? String(error) });

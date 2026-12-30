@@ -172,3 +172,33 @@ test('the team tool reads, claims, submits, threads and accepts through real Tea
 		await rm(root, { recursive: true, force: true });
 	}
 });
+
+test('team action=mcp delegates to the MCP tool disclosure controller', async () => {
+	const state = {
+		projects: { prj_test: { id: 'prj_test' } },
+		members: { a1: { id: 'a1', kind: 'agent', sessionId: 's1', status: 'active' } },
+		tasks: {}, threads: {}, inbox: {},
+	};
+	const calls = [];
+	const tool = createTeamTool({
+		getState: () => state,
+		dispatch: async () => { throw new Error('mcp action must not dispatch ledger commands'); },
+		mcpTools: {
+			handle(sessionId, args) {
+				calls.push({ sessionId, args });
+				return { ok: true, loaded: ['mcp__playwright__browser_navigate'], loadedCount: 1, visible: 97, budget: 128, message: 'ok' };
+			},
+		},
+	});
+	const result = await tool.execute({ action: 'mcp', server: 'playwright', mcpTools: ['browser_navigate'] }, { agent: { id: 's1' } });
+	assert.equal(result.ok, true);
+	assert.equal(result.loadedCount, 1);
+	assert.equal(calls.length, 1);
+	assert.equal(calls[0].sessionId, 's1');
+	assert.deepEqual(calls[0].args, { action: 'mcp', server: 'playwright', mcpTools: ['browser_navigate'] });
+
+	const unavailable = createTeamTool({ getState: () => state, dispatch: async () => ({}) });
+	const refused = await unavailable.execute({ action: 'mcp' }, { agent: { id: 's1' } });
+	assert.equal(refused.ok, false);
+	assert.equal(refused.error.code, 'E_MCP_UNAVAILABLE');
+});
