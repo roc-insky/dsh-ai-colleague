@@ -2451,7 +2451,7 @@ npm error 409 Conflict - Cannot publish over previously staged version "0.4.55".
 
 ## 0.3.3 — 2026-11-09
 
-- 产品显示名改为「AI Colleagues」（Wenyuan Pavilion），取藏修、校勘、纂辑之意；
+- 产品显示名改为「AI Colleagues」，取藏修、校勘、纂辑之意；
 - 保持包名 `@suifei/dsh-ai-team` 与内部 Team 域对象不变。
 
 ## 0.3.2 — 2026-11-09

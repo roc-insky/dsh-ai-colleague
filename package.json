@@ -2,10 +2,10 @@
   "name": "@rocinsky/dsh-ai-colleagues",
   "version": "0.4.216",
   "type": "module",
-  "description": "AI Colleagues (Wenyuan Pavilion) — AI Team mode for DeepSeek Harness Desktop, Web and DSH Go: concurrent projects, owned tasks, threads, inbox and an append-only team ledger",
+  "description": "AI Colleagues — AI Team mode for DeepSeek Harness Desktop, Web and DSH Go: concurrent projects, owned tasks, threads, inbox and an append-only team ledger",
   "license": "MIT",
   "author": "suifei",
-  "homepage": "https://suifei.github.io/dsh-ai-team/",
+  "homepage": "https://github.com/roc-insky/dsh-ai-colleague",
   "repository": {
     "type": "git",
     "url": "https://github.com/suifei/dsh-ai-team.git"
