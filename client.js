@@ -766,7 +766,7 @@ window.__ModuleLoader__.load({
 			preparingNextInput: 'Preparing a suggestion…',
 			humanIntentReview:'Session review', intentChanges:'Revisions', intentLimits:'Constraints', intentOpen:'Unresolved', intentExtract:'Source excerpt',
 			panel: 'AI Colleagues',
-			sessionBoard: 'Open Wenyuan Pavilion board',
+			sessionBoard: 'Open AI Colleagues board',
 			sessionProjectBoard: 'Open board for {project}',
 			back: 'Back',
 			inbox: 'Inbox',
@@ -872,9 +872,9 @@ window.__ModuleLoader__.load({
 			loading: 'Loading…',
 			loadFailedTitle: 'Workbench unreachable',
 			loadFailedBody: 'The bootstrap endpoint (/ai-team) cannot be reached; confirm the plugin is enabled and retry.',
-			bootFailure503: 'Wenyuan Pavilion could not initialize. Check its startup error in the host log and retry.',
-			bootConnection503: 'The host connection service is unavailable. Check that Wenyuan Pavilion is installed in desktop for the desktop app or web for the browser, then restart that host.',
-			bootUnknown503: 'The host or Wenyuan Pavilion is unavailable. Check whether a DSH workspace or Settings opens, then retry.',
+			bootFailure503: 'AI Colleagues could not initialize. Check its startup error in the host log and retry.',
+			bootConnection503: 'The host connection service is unavailable. Check that AI Colleagues is installed in desktop for the desktop app or web for the browser, then restart that host.',
+			bootUnknown503: 'The host or AI Colleagues is unavailable. Check whether a DSH workspace or Settings opens, then retry.',
 		streamDown: 'Live updates stopped; the view may lag while the stream reconnects…',
 		heapPressure: 'Host memory is low. Dispatch and suggestions are on hold. Queued messages for running projects will resume when memory recovers.',
 		teamPrompts: 'Team prompts', promptScope: 'Applies to all projects in this DSH profile starting next turn.',
@@ -888,7 +888,7 @@ window.__ModuleLoader__.load({
 		promptEmpty: 'Enter a prompt or restore the default.', promptError: 'Could not read or save prompts. Please try again.',
 		streamUp: 'Live updates are back.',
 			spike: 'AI Team',
-			spikeTitle: 'Wenyuan Pavilion AI Team workbench: compile, collate, edit; direction, acceptance and ledger.',
+			spikeTitle: 'AI Colleagues AI Team workbench: compile, collate, edit; direction, acceptance and ledger.',
 			navAria: 'Page navigation',
 			websiteGuide: 'Website & guide',
 			menu: 'Menu',
@@ -1225,7 +1225,7 @@ window.__ModuleLoader__.load({
 			tcSkillName: 'Skill name (a-z, 0-9, -)', tcSkillBody: 'Skill body (SKILL.md)', tcSkillDup: 'That skill name is already staged', tcSave: 'Save as my talent', tcSaving: 'Saving…',
 			tcHostAdd: 'Add DSH skill', tcHostPick: 'Choose an installed skill', tcHostEmpty: 'No installed skills to add', tcHostUnavailable: 'The DSH skill catalog is unavailable. Make sure the host skill service is running, then try again.',
 			tcHostFolder: 'Import folder', tcHostArchive: 'Import ZIP / .skill', tcHostUserRoot: 'Skill packages will be installed in your DSH user skill directory.', tcHostProjectRoot: 'Skill packages will be installed in the member workspace’s DSH skill directory.',
-			tcHostNoRoot: 'Set an existing workspace for the member or project in Wenyuan.',
+			tcHostNoRoot: 'Set an existing workspace for the member or project in AI Colleagues.',
 			tcHostFolderType: 'Choose a skill folder that contains SKILL.md.', tcHostArchiveType: 'Choose a .zip or .skill file.', tcHostPackLarge: 'This package exceeds the upload size limit. Reduce its size and try again.',
 			tcHostImporting: 'Installing skill package…', tcHostImportFailed: 'Skill package import failed ({error})',
 			tcHostConflict: '{name} is already installed or being imported. Choose it from the installed skills.', tcHostUnseen: 'DSH could not resolve {name} in the selected directory. Check for a skill with the same name and try again.',
@@ -9999,7 +9999,7 @@ window.__ModuleLoader__.load({
 								h('button', { className: 'at-btn', type: 'button', onClick: () => setShortcutsOpen(false) }, t('close'))))) : null));
 		}
 
-		function PavilionMark({ size = 18 }) {
+		function ColleagueMark({ size = 18 }) {
 			return h('svg', {
 				width: size,
 				height: size,
@@ -10023,7 +10023,7 @@ window.__ModuleLoader__.load({
 		}
 
 		function PanelIcon() {
-			return h('span', { style: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: 'inherit' } }, h(PavilionMark, { size: 18 }));
+			return h('span', { style: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: 'inherit' } }, h(ColleagueMark, { size: 18 }));
 		}
 
 		const suggestionSlot='conversation.input.placeholder';
@@ -10238,7 +10238,7 @@ window.__ModuleLoader__.load({
 				'aria-label': label,
 				'data-running': running || undefined,
 				onClick: () => openBoard(target.projectId),
-			}, h(PavilionMark, { size: 18 }));
+			}, h(ColleagueMark, { size: 18 }));
 		}
 
 		function apply(ctx) {

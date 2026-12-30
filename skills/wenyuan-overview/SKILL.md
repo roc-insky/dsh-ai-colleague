@@ -1,6 +1,6 @@
 ---
 name: wenyuan-overview
-description: "Use when the user asks to see, check, summarize, or show the current AI Colleagues / Wenyuan Pavilion project, team, member roster, board, progress, active tasks, or inbox. Read-only overview that works in DSH Go over DSH Remote without any native bridge."
+description: "Use when the user asks to see, check, summarize, or show the current AI Colleagues project, team, member roster, board, progress, active tasks, or inbox. Read-only overview that works in DSH Go over DSH Remote without any native bridge."
 ---
 
 # AI Colleagues只读概览

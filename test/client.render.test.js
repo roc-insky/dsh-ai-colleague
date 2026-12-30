@@ -1415,7 +1415,7 @@ test('workbench uses AI Colleagues for the sidebar and region while keeping AI T
 	const legacyWebsite='https://suifei.github.io/dsh-ai-team/index.html';
 	const locales=[
 		{lang:'zh',title:'AI Colleagues',website:'官网与手册',community:'社区与反馈',qq:'问题反馈 QQ 群'},
-		{lang:'en',title:'Wenyuan Pavilion',website:'Website & guide',community:'Community and feedback',qq:'Feedback QQ group'},
+		{lang:'en',title:'AI Colleagues',website:'Website & guide',community:'Community and feedback',qq:'Feedback QQ group'},
 	];
 	for (const {lang,title,website,community,qq} of locales) {
 		const {render,find,initial,sidebar}=await dispatchHarness({lang});
