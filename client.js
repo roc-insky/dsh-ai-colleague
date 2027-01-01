@@ -75,6 +75,7 @@ window.__ModuleLoader__.load({
 			attachFailed: '「{name}」上传失败：{message}',
 			attachDrop: '松开即可添加图片或文件',
 			attachTaskMode: '附件随讨论发送；建卡模式下不带附件。',
+			fileMentionOpen: '在侧边栏打开 {name}',
 			quickTask: '派任务', quickHelp: '写清目标和验收标准，由项目负责人拆解并分派。',
 			slotsTitle:'并发与排队', slotsRunning:'并发', slotsAvailable:'可用', slotsQueued:'排队', slotsUnknown:'未知',
 			slotsLimit:'生效上限', slotsHost:'宿主上限', slotsConfigured:'插件设置', slotsFollow:'跟随宿主',
@@ -784,6 +785,7 @@ window.__ModuleLoader__.load({
 			attachFailed: 'Upload of “{name}” failed: {message}',
 			attachDrop: 'Drop to attach images or files',
 			attachTaskMode: 'Attachments go with discussion messages; task mode sends none.',
+			fileMentionOpen: 'Open {name} in sidebar',
 			quickTask: 'Assign task', quickHelp: 'Describe the goal and acceptance criteria. The lead will break down and assign the work.',
 			slotsTitle:'Concurrency and queue', slotsRunning:'Running', slotsAvailable:'Free', slotsQueued:'Queued', slotsUnknown:'Unknown',
 			slotsLimit:'Effective limit', slotsHost:'Host limit', slotsConfigured:'Plugin setting', slotsFollow:'Follow host',
@@ -10241,6 +10243,98 @@ window.__ModuleLoader__.load({
 			}, h(ColleagueMark, { size: 18 }));
 		}
 
+		// —— 主对话行内代码里的项目文件链接 ——
+		// DSH 渲染层把行内代码是否成为可点按钮交给宿主 chatFileMentions 服务的
+		// forClosing 决定（MarkdownFileMentions.resolve）。这里只包装该服务：本轮
+		// 产出/交付文件仍走宿主原来的 resolve，其余「像路径」的行内代码由插件补上，
+		// 点击后经宿主的 openFile 交给 better-sidebar 打开。不改宿主渲染层，也不做
+		// 文件存在性校验（宿主打开失败会自行弹错误提示）。
+		const FILE_EXTENSIONS = new Set([
+			'txt', 'md', 'mdx', 'markdown', 'rst', 'json', 'jsonc', 'json5', 'yaml', 'yml', 'toml', 'ini', 'cfg', 'conf',
+			'env', 'lock', 'log', 'csv', 'tsv', 'xml', 'html', 'htm', 'css', 'scss', 'sass', 'less',
+			'js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx', 'vue', 'svelte',
+			'py', 'pyi', 'rb', 'go', 'rs', 'java', 'kt', 'kts', 'swift', 'c', 'h', 'cc', 'cpp', 'hpp', 'cs', 'php', 'lua', 'sh', 'bash', 'zsh', 'fish', 'bat', 'ps1', 'psm1',
+			'sql', 'graphql', 'gql', 'proto', 'diff', 'patch', 'tex', 'map',
+			'png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'ico', 'pdf', 'mp3', 'mp4', 'mov', 'wav', 'zip', 'tar', 'gz', 'db', 'sqlite', 'wasm',
+		]);
+		const BARE_FILE_NAMES = new Set([
+			'Makefile', 'Dockerfile', 'LICENSE', 'LICENCE', 'NOTICE', 'Procfile', 'Rakefile', 'Gemfile',
+			'Justfile', 'Jenkinsfile', 'Brewfile', 'Vagrantfile', 'Caddyfile', 'CODEOWNERS', 'README', 'CHANGELOG',
+		]);
+		const DOT_FILE_NAMES = new Set([
+			'.gitignore', '.gitattributes', '.gitmodules', '.editorconfig', '.npmrc', '.nvmrc', '.yarnrc',
+			'.dockerignore', '.babelrc', '.browserslistrc', '.prettierrc', '.eslintrc', '.eslintignore',
+			'.prettierignore', '.clang-format', '.mailmap',
+		]);
+		const FILE_MENTION_URL = /^(?:[a-z][a-z0-9+.-]*:\/\/|(?:mailto|data|javascript|tel|file|ftp):)/i;
+		const FILE_MENTION_BAD_CHARS = /[\s<>"|*]/;
+
+		/** 判断剥离行号后的 token 是否像一条文件路径；普通代码词、表达式和 URL 不算。 */
+		function looksLikeFilePath(path) {
+			if (typeof path !== 'string' || path.length === 0 || path.length > 1024) return false;
+			if (FILE_MENTION_BAD_CHARS.test(path)) return false;
+			if (path.endsWith('/') || path.endsWith('\\')) return false;
+			if (/[\\/]/.test(path)) return true;
+			if (DOT_FILE_NAMES.has(path) || path.startsWith('.env.')) return true;
+			if (BARE_FILE_NAMES.has(path)) return true;
+			const match = /^[^\s\\/]+\.([A-Za-z][A-Za-z0-9]{0,9})$/.exec(path);
+			return match !== null && FILE_EXTENSIONS.has(match[1].toLowerCase());
+		}
+
+		/** 把行内代码 token 解析成 { path, line? }；行号语法与宿主 parseFileLink 对齐（:24 / :24-30 / #L24 / #L24-L30）。 */
+		function parseFileMention(value) {
+			if (typeof value !== 'string' || value.length === 0 || value.length > 1024) return undefined;
+			if (FILE_MENTION_BAD_CHARS.test(value) || /[\u0000-\u001f\u007f]/.test(value)) return undefined;
+			if (value.includes('?')) return undefined;
+			if (FILE_MENTION_URL.test(value)) return undefined;
+			const hash = value.indexOf('#');
+			const destination = hash < 0 ? value : value.slice(0, hash);
+			if (destination.length === 0) return undefined;
+			const suffix = hash < 0 ? /:(\d+)(?::\d+|-(\d+))?$/.exec(destination) : null;
+			const path = suffix === null ? destination : destination.slice(0, -suffix[0].length);
+			if (!looksLikeFilePath(path)) return undefined;
+			const location = suffix ?? (hash < 0 ? null : /^L(\d+)(?:-L(\d+))?$/.exec(value.slice(hash + 1)));
+			if (location === null) return { path };
+			const line = Number(location[1]);
+			const end = location[2] === undefined ? line : Number(location[2]);
+			if (!Number.isSafeInteger(line) || !Number.isSafeInteger(end) || line < 1 || end < line) return { path };
+			return { path, line };
+		}
+
+		/**
+		 * 包装宿主 chatFileMentions 的 forClosing：先让原有解析处理（本轮产出/交付文件），
+		 * 未命中的 token 再按路径形状兜底。返回还原函数，卸载时恢复原方法。
+		 */
+		function wrapFileMentions(svc, t) {
+			const original = svc.forClosing;
+			if (typeof original !== 'function' || original.__aiColleague) return () => {};
+			const forClosing = function (owner, sessionId, getFileTriggerProps) {
+				const base = original.call(this, owner, sessionId, getFileTriggerProps);
+				if (!owner || typeof owner.openFile !== 'function') return base;
+				const openFile = owner.openFile;
+				return {
+					resolve(value) {
+						const found = base && typeof base.resolve === 'function' ? base.resolve(value) : undefined;
+						if (found !== undefined) return found;
+						const hit = parseFileMention(value);
+						if (hit === undefined) return undefined;
+						const contextMenuProps = typeof getFileTriggerProps === 'function' ? getFileTriggerProps(hit.path) : undefined;
+						return {
+							open: () => (hit.line === undefined ? openFile(hit.path) : openFile(hit.path, { line: hit.line })),
+							label: tf(t, 'fileMentionOpen', { name: hit.path }),
+							title: hit.line === undefined ? hit.path : `${hit.path}:${hit.line}`,
+							...(contextMenuProps === undefined ? {} : { contextMenuProps }),
+						};
+					},
+				};
+			};
+			forClosing.__aiColleague = true;
+			svc.forClosing = forClosing;
+			return () => {
+				if (svc.forClosing === forClosing) svc.forClosing = original;
+			};
+		}
+
 		function apply(ctx) {
 			ctx.effect(() => {
 				const tag = document.createElement('style');
@@ -10285,6 +10379,15 @@ window.__ModuleLoader__.load({
 			ctx.slots.inject('conversation.session.header.actions', () => ctx.slots.register({
 				name: 'conversation.session.header.actions', id: 'ai-team-board', order: 25,
 			}, (props) => typeof layout()?.selectPanel === 'function' && h(SessionBoardShortcut, { ...props, t, openBoard })));
+			// 主对话里形如路径的行内代码，点击后在右侧 better-sidebar 打开文件。
+			// chatFileMentions 由宿主 ui-deliverables 提供；它缺席时插件保持原样。
+			if (typeof ctx.inject === 'function') {
+				ctx.inject(['chatFileMentions'], (scope) => {
+					const svc = (typeof scope.get === 'function' ? scope.get('chatFileMentions') : undefined) ?? scope.chatFileMentions;
+					if (!svc || typeof svc.forClosing !== 'function') return;
+					scope.effect(() => wrapFileMentions(svc, t), `${PKG}: file mentions`);
+				});
+			}
 		}
 
 		return { inject: ['slots', 'locale'], apply };
