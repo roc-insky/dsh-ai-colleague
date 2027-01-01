@@ -16,7 +16,7 @@
  * Colors come from `--dsw-alias-*` only; radii/font steps from host tokens.
  */
 window.__ModuleLoader__.load({
-	id: '@rocinsky/dsh-ai-colleagues',
+	id: '@rocinsky/dsh-ai-colleague',
 	factory(require) {
 		const React = require('react');
 		// 0.2 的共享组件由宿主直接导出，0.3 拆到了 /client 入口。
@@ -34,7 +34,7 @@ window.__ModuleLoader__.load({
 		const selectControl = (props,...options) => h('select',{...props,'data-at-control':'select'},...options);
 		// </form-controls>
 		const NS = 'agentTeam';
-		const PKG = '@rocinsky/dsh-ai-colleagues';
+		const PKG = '@rocinsky/dsh-ai-colleague';
 
 		const zh = {
 			acceptNextInput: '采纳下一步建议',
@@ -7505,7 +7505,7 @@ window.__ModuleLoader__.load({
 			React.useEffect(() => {
 				let alive = true;
 				const controller = typeof AbortController === 'function' ? new AbortController() : null;
-				// The package is @rocinsky/dsh-ai-colleagues; the Host prefix is /ai-team.
+				// The package is @rocinsky/dsh-ai-colleague; the Host prefix is /ai-team.
 				// 头像要按成员的来源人才取参数：进工作台（切项目）时顺带取人才列表（没设过头像的老成员靠它）。
 				void loadTalents();
 				// 头像库版本与可选值（首次启动时服务端会等库下载完，最多 15 秒）。

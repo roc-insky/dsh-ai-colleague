@@ -2000,7 +2000,7 @@ test('headless render: workbench main path evaluates every component without ref
 	};
 	vm.runInNewContext(source, sandbox, { filename: 'client.js' });
 	const definition = sandboxBox.captured;
-	assert.equal(definition.id, '@rocinsky/dsh-ai-colleagues');
+	assert.equal(definition.id, '@rocinsky/dsh-ai-colleague');
 
 	const mod = definition.factory(name => {
 		if (name === 'react') return React;

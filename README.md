@@ -41,7 +41,7 @@ AI Colleagues 是 DeepSeek Harness（DSH）的 AI 团队工作台。你给出目
 4. 需要回读安装版本时：
 
    ```sh
-   dsh plugin --profile web list "@rocinsky/dsh-ai-colleagues" --depth 0
+   dsh plugin --profile web list "@rocinsky/dsh-ai-colleague" --depth 0
    ```
 
    桌面版把 `web` 换成 `desktop`。
@@ -51,15 +51,15 @@ AI Colleagues 是 DeepSeek Harness（DSH）的 AI 团队工作台。你给出目
 包发布到 npm 后，可以直接按包名安装：
 
 ```sh
-dsh plugin --profile web add "@rocinsky/dsh-ai-colleagues"
-dsh plugin --profile desktop add "@rocinsky/dsh-ai-colleagues"
+dsh plugin --profile web add "@rocinsky/dsh-ai-colleague"
+dsh plugin --profile desktop add "@rocinsky/dsh-ai-colleague"
 ```
 
 更新或卸载时把 `add` 换成 `update` 或 `remove`：
 
 ```sh
-dsh plugin --profile web update "@rocinsky/dsh-ai-colleagues"
-dsh plugin --profile web remove "@rocinsky/dsh-ai-colleagues"
+dsh plugin --profile web update "@rocinsky/dsh-ai-colleague"
+dsh plugin --profile web remove "@rocinsky/dsh-ai-colleague"
 ```
 
 ### 常见问题

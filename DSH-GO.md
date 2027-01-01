@@ -12,7 +12,7 @@ AI Colleagues只使用 DSH 对全部主机开放的原生能力：
 - **只读工具 `wenyuan_overview`**：人类主会话可调用，参数 `{}`。它只投影既有 `service.bootstrap()` 状态，不调用 `team` 的成员写入动作，不返回工作区绝对路径。DSH Go 在工具结果成功时，把 `output.presentationMeta["dsh-go/view"]` 画为原生只读卡片：项目名/目标、进行中/待验收/待领取/已完成四项指标、团队/执行人数、收件箱、受阻数、自动调度、前 5 项未完成任务及剩余提示。卡片没有写入按钮；写入仍走原 `/ai-team` 命令或 Web 工作台。
 - **技能 `wenyuan-overview`**：在用户想看AI Colleagues进展时，引导模型调用一次 `wenyuan_overview` 并做简短摘要；成员专用 `team` 工具继续拒绝非成员会话，不用它冒充人类概览。
 - **兼容降级**：工具卡只用旧版 App 也认识的 v1 组件（`stack/text/row/metric/keyValue/list/callout`），预算 8 KiB / 40 节点。视图构建抛错、无效 JSON 或超限返回 `{}`，只退回普通工具行，不让模型工具调用失败；读取未就绪或失败返回 `ok:false`，不出卡。返回的视图/摘要是无损 JSON，不含 NaN、undefined、Date 或路径。
-- **分发不变**：仍是同一个 npm 包 `@rocinsky/dsh-ai-colleagues`，同一份 DSH Host bundle + Web 客户端。DSH Go 已在普通工具行/宿主命令中支持这些能力，不另发 Remote 专用 App 或插件。经 DSH Remote 时安装/更新仍须在 Host 终端执行，App 只管理已装插件开关。
+- **分发不变**：仍是同一个 npm 包 `@rocinsky/dsh-ai-colleague`，同一份 DSH Host bundle + Web 客户端。DSH Go 已在普通工具行/宿主命令中支持这些能力，不另发 Remote 专用 App 或插件。经 DSH Remote 时安装/更新仍须在 Host 终端执行，App 只管理已装插件开关。
 
 ## 2. 对应的实现入口
 
