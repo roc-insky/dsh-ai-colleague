@@ -87,7 +87,7 @@
 
 ### 打开AI Colleagues后提示 503
 
-先确认插件安装在当前入口使用的 profile。桌面应用可用 `dsh plugin --profile desktop list "@rocinsky/dsh-ai-colleagues" --depth 0` 回读版本。浏览器入口把命令里的 `desktop` 换成 `web`，并打开当前 Web 进程输出的完整 URL。
+先确认插件安装在当前入口使用的 profile。桌面应用可用 `dsh plugin --profile desktop list "@rocinsky/dsh-ai-colleague" --depth 0` 回读版本。浏览器入口把命令里的 `desktop` 换成 `web`，并打开当前 Web 进程输出的完整 URL。
 
 如果仍报 503，确认同一入口的普通工作区或设置能否打开。在 Issue 里注明操作系统、DSH 与AI Colleagues版本、安装命令及启动方式，并附去掉查询参数的请求路径与 `error.code`，或一行脱敏启动日志。提交前请删去令牌、Cookie 和个人路径。
 
@@ -319,7 +319,7 @@ AI Colleagues在 DSH Go 上只使用 DSH 原生能力：**斜杠命令、技能�
 
 ### 主机准备
 
-1. 在运行 DSH 的主机上安装或更新 `@rocinsky/dsh-ai-colleagues`，并启动 DSH Web。经 DSH Remote 连接时，DSH Go 只管理已装插件的开关；安装和更新要在那台主机的终端执行，再按主机版 DSH 的要求重启。
+1. 在运行 DSH 的主机上安装或更新 `@rocinsky/dsh-ai-colleague`，并启动 DSH Web。经 DSH Remote 连接时，DSH Go 只管理已装插件的开关；安装和更新要在那台主机的终端执行，再按主机版 DSH 的要求重启。
 2. 主机用 `ds-harness-remote` 的 host 角色接入远程服务，DSH Go 通过该服务的账号、扫码或自建地址连接。DSH Remote 负责把普通会话与工具结果送到手机，不转发 App 原生桥接路由。
 3. 连接成功后打开普通会话。命令和模型调用都作用于当前选中的 Remote 主机与项目；如果读不到项目，先确认主机上的AI Colleagues已有项目数据。
 
