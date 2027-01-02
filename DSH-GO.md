@@ -1,4 +1,4 @@
-# DSH Go Remote-only 适配记录（dsh-ai-team 0.4.214）
+# DSH Go Remote-only 适配记录（dsh-ai-colleague 0.4.214）
 
 > 状态：0.4.214 候选实现与真实链路复验记录；尚未发布。
 >
